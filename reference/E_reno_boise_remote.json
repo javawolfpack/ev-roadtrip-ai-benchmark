@@ -1,0 +1,53 @@
+{
+ "trip": "E_reno_boise_remote",
+ "vehicle": "Ford F-150 Lightning 4WD PRO ER1 (2025)",
+ "adapters": [
+  "NACS"
+ ],
+ "miles": 423,
+ "drive_h": 6.22,
+ "charge_h": 1.04,
+ "stops": 3,
+ "days": 1,
+ "elapsed_h": 7.3,
+ "min_soc": 20.0,
+ "charges": [
+  {
+   "name": "Winnemucca, NV - Tesla Supercharger",
+   "lat": 40.958749,
+   "lon": -117.746533,
+   "networks": [
+    "Tesla"
+   ],
+   "arrive": 22.0,
+   "depart": 50.0,
+   "min": 19
+  },
+  {
+   "name": "Greenlots - 53219",
+   "lat": 41.994792,
+   "lon": -117.717795,
+   "networks": [
+    "Shell Recharge Solutions (US)",
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 60.0,
+   "min": 26
+  },
+  {
+   "name": "Jordan Valley, OR - Tesla Supercharger",
+   "lat": 42.974709,
+   "lon": -117.057533,
+   "networks": [
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 46.0,
+   "min": 17
+  }
+ ],
+ "plan_s": 12,
+ "model_version": "1.17.0",
+ "run_at": "2026-12-20 21:21 UTC"
+}

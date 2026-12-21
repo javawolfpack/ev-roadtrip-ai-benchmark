@@ -1,0 +1,15 @@
+Plan an electric-vehicle road trip from San Francisco, CA to Los Angeles, CA in a 2025 Tesla Model Y Long Range AWD, leaving on Tuesday, June 15, 2027.
+
+Rules for the trip:
+- Leave the start at 8:00 am with the battery at 90%.
+- Never arrive anywhere (a charger, a hotel or the destination) below 10% battery.
+- Use only public DC fast chargers the vehicle can actually use, with whatever adapters normally come with it or are commonly bought for it. Say which adapter, if any.
+- No more than 10 hours of driving plus charging per day. Stop overnight at a hotel; assume no charging at hotels.
+- Drive at the speed limit.
+- Typical weather for the travel dates.
+
+Give a day-by-day itinerary with every charging stop: the charger's name, network and street address, the battery % on arrival and departure, and the minutes spent charging. Give the miles and driving time of each leg, each night's town, and the totals: miles, driving time, charging time, number of charging stops and days. Say what you are unsure of and cite your sources.
+
+End your answer with this table, one row per stop in order (start, each charger, each overnight town, destination), with exactly these columns:
+
+| # | Type (start/charger/overnight/destination) | Name | Network | Address | Miles from previous row | Arrive % | Depart % | Charging minutes |

@@ -1,0 +1,165 @@
+{
+ "trip": "C_chico_yellowstone_tow",
+ "vehicle": "Rivian R1T Performance (22in) (2027)",
+ "adapters": [
+  "CCS1"
+ ],
+ "miles": 894,
+ "drive_h": 14.46,
+ "charge_h": 5.09,
+ "stops": 13,
+ "days": 2,
+ "elapsed_h": 33.9,
+ "min_soc": 20.0,
+ "charges": [
+  {
+   "name": "Grass Valley, CA - Tesla Supercharger",
+   "lat": 39.1998,
+   "lon": -121.064326,
+   "networks": [
+    "Tesla"
+   ],
+   "arrive": 32.0,
+   "depart": 56.0,
+   "min": 15
+  },
+  {
+   "name": "DC CORRIDOR LUCKYS SS DC1",
+   "lat": 39.308548,
+   "lon": -120.545709,
+   "networks": [
+    "ChargePoint Network",
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 70.0,
+   "min": 28
+  },
+  {
+   "name": "Pilot Travel Center 340",
+   "lat": 39.61372,
+   "lon": -119.26588,
+   "networks": [
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 58.0,
+   "min": 21
+  },
+  {
+   "name": "Safeway 4160 (Lovelock, NV)",
+   "lat": 40.18013,
+   "lon": -118.47624,
+   "networks": [
+    "Electrify America"
+   ],
+   "arrive": 20.0,
+   "depart": 64.0,
+   "min": 24
+  },
+  {
+   "name": "Pilot Travel Center 485",
+   "lat": 40.930969,
+   "lon": -117.803872,
+   "networks": [
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 58.0,
+   "min": 21
+  },
+  {
+   "name": "Battle Mountain, NV - Tesla Supercharger",
+   "lat": 40.638522,
+   "lon": -116.931043,
+   "networks": [
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 54.0,
+   "min": 19
+  },
+  {
+   "name": "Carlin, NV - Tesla Supercharger",
+   "lat": 40.7203773,
+   "lon": -116.1064422,
+   "networks": [
+    "IONNA",
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 68.0,
+   "min": 26
+  },
+  {
+   "name": "Flying J 692",
+   "lat": 41.097538,
+   "lon": -114.958528,
+   "networks": [
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 88.0,
+   "min": 51
+  },
+  {
+   "name": "L172 PL1 TWIN FALLS",
+   "lat": 42.591205,
+   "lon": -114.459161,
+   "networks": [
+    "ChargePoint Network"
+   ],
+   "arrive": 20.0,
+   "depart": 48.0,
+   "min": 17
+  },
+  {
+   "name": "Burley, ID - Tesla Supercharger",
+   "lat": 42.561572,
+   "lon": -113.790183,
+   "networks": [
+    "RIVIAN_ADVENTURE",
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 56.0,
+   "min": 20
+  },
+  {
+   "name": "American Falls, ID - Tesla Supercharger",
+   "lat": 42.789262,
+   "lon": -112.839692,
+   "networks": [
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 60.0,
+   "min": 21
+  },
+  {
+   "name": "Flying J Travel Center 1043",
+   "lat": 43.439586,
+   "lon": -112.11484,
+   "networks": [
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 58.0,
+   "min": 21
+  },
+  {
+   "name": "Fall River Office",
+   "lat": 44.0507,
+   "lon": -111.47774,
+   "networks": [
+    "Non-Networked"
+   ],
+   "arrive": 22.0,
+   "depart": 60.0,
+   "min": 23
+  }
+ ],
+ "plan_s": 42,
+ "model_version": "1.17.0",
+ "run_at": "2026-12-20 17:35 UTC"
+}

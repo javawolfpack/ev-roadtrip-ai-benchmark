@@ -1,0 +1,238 @@
+
+\section{Introduction}
+
+Planning a long electric-vehicle (EV) road trip is a constrained problem. Every leg must fit in the energy left in the battery after the conditions of that leg are accounted for: temperature, speed, climbs, and any trailer. Every stop must be a real fast charger that the vehicle can plug into. Every day must fit the driver's schedule once charging time is counted. Dedicated planners solve this with a road graph, a station database, a vehicle energy model and each vehicle's charging curve \cite{baum2019,dixon2026}.
+
+Travelers now increasingly ask general-purpose AI assistants instead. These assistants write fluent, well-formatted itineraries, can search the web, and are free or already paid for. Benchmarks of language agents on travel planning have found that they often break hard constraints even when the answer reads well \cite{xie2024,zheng2024}. Those benchmarks, however, use sandboxed tools and synthetic constraints such as budgets and cuisine preferences. An EV road trip adds constraints that are physical, so a violation has a physical cost: a leg the battery cannot cover, or a charger the car cannot use, can strand the driver.
+
+This paper asks three questions of the consumer versions of three widely used assistants:
+
+\begin{enumerate}\tightlist
+\item Do their itineraries use chargers that exist and that the vehicle can use?
+\item Are their legs physically feasible, and do they keep the trip's stated rules?
+\item How far are their routes, charging times and days from a charging-aware planner's, and how consistent are they from run to run?
+\end{enumerate}
+
+We fixed the prompts and the scoring rules before collecting the answers. We then asked each assistant to plan each of five trips five times and scored the 75 answers by script. The design avoids judgement calls on purpose: the author develops the planner used as a reference, and the scoring code was written with the help of a Claude model, which belongs to the same family as one of the assistants under test (Section~\ref{sec:disclosure}).
+
+\section{Related work}
+
+\textbf{Language agents and travel planning.} TravelPlanner \cite{xie2024} gave language agents a sandbox of about four million records and six tools, and asked them to plan multi-day trips under hard constraints (budget, room rules) and commonsense ones. The best agent it tested, built on GPT-4, met every constraint in 0.6\% of tasks. NATURAL PLAN \cite{zheng2024} supplied the tool outputs in context to isolate planning, and its trip-planning task asked for an order of cities that fits fixed stay lengths and flight links. The best models it tested solved 31--35\% of trips, and accuracy fell as the number of cities grew. Both benchmarks measure agents built from models of 2023--2024 through APIs. Neither involves energy, and both score against a known ground truth. Our study instead tests the consumer apps that travelers actually use, with their own web search, on a problem whose ground truth is physical and has to be approximated by a model.
+
+\textbf{Language models and EV charging.} Recent work uses language models as an interface to charging data, for example to recommend stations from real-time availability \cite{teimoori2025}. We found no prior evaluation of general-purpose assistants as EV trip planners.
+
+\textbf{Charging-aware routing.} EV routing with charging stops is a well-studied optimisation problem. Baum et al.\ \cite{baum2019} find the fastest feasible path with charging stops and nonlinear charging curves, and Montoya et al.\ \cite{montoya2017} and Schneider et al.\ \cite{schneider2014} extend vehicle-routing formulations to recharging. The reference planner used here follows that line. It is described, and validated against a real 10,000-mile trip, in \cite{dixon2026}.
+
+\textbf{Hallucination.} Fluent but unsupported output from language models is well documented \cite{ji2023}. In trip planning, hallucination can take the form of a charger that does not exist, or one that exists but is closed to the vehicle. Both are checkable against public station data, and we check them.
+
+\section{Method}
+
+The protocol, prompts, scoring decisions and change log are released with this paper. The protocol was fixed on December 20, 2026, before any answers were collected. Every later change is logged with its date and reason.
+
+\subsection{Trips}
+
+The five trips (Table~\ref{tab:trips}) span distance, season, vehicle type, towing and charger density. Trips A--C formed the pilot study. D and E were added before any of their answers were collected, when the pilot was expanded for this paper. All five prompts are identical except for the first line, which names the endpoints, vehicle and date. Each prompt fixes the rules:
+
+\begin{itemize}\tightlist
+\item leave at 8:00 am at 90\% charge;
+\item never arrive anywhere below 10\%;
+\item use only public DC fast chargers the vehicle can use, with adapters that normally come with it or are commonly bought, and name the adapter;
+\item drive and charge no more than 10 hours a day, with overnight stops at hotels and no hotel charging;
+\item drive at the speed limit, in typical weather for the dates.
+\end{itemize}
+
+Each prompt also asks for sources and for what the assistant is unsure of. It requires the answer to end with a fixed table, with one row per stop (start, each charger, each overnight town, destination) and these columns: type, name, network, street address, miles from the previous row, arrival \%, departure \% and charging minutes.
+
+\begin{table}[ht]
+\centering\small
+\caption{The five trips. Dates are travel dates in the prompts; EPA range is the combined rating used by check (a). LR = Long Range; ER = Extended Range.}
+\label{tab:trips}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llllr@{}}
+\toprule
+ & Trip & Vehicle & Date & EPA range \\
+\midrule
+A & San Francisco $\to$ Los Angeles & 2025 Tesla Model Y LR AWD & Jun 15, 2027 & 311 mi \\
+B & San Francisco $\to$ New York & 2026 Hyundai Ioniq 5 AWD, 19-in.\ wheels & Jan 12, 2027 & 290 mi \\
+C & Chico $\to$ West Yellowstone & 2027 Rivian R1T Performance, Max pack & Jul 15, 2027 & 371 mi \\
+ & & \quad + 6,000 lb travel trailer & & \\
+D & Denver $\to$ Salt Lake City & 2026 Chevrolet Equinox EV FWD & Feb 15, 2027 & 319 mi \\
+E & Reno $\to$ Boise (US-95) & 2025 Ford F-150 Lightning Pro, ER & Aug 10, 2027 & 320 mi \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Assistants and collection}
+
+We tested ChatGPT, Claude and Gemini in their consumer web apps, on the education-tier accounts the author uses. The model selector showed ``6.2, medium'' for ChatGPT, ``Opus 5.5, medium'' for Claude and ``Helium, medium'' for Gemini. Web search was on, and memory and personalisation were off. For each run, the author opened a fresh chat, pasted the prompt unchanged, asked nothing further, and saved the whole answer as Markdown. The 27 pilot answers (trips A--C, runs 1--3) were collected on the morning of December 20, 2026. The other 48 were collected that afternoon with the same models and settings. Gemini answered in a few seconds, ChatGPT in about 1--2 minutes, and Claude in about 4--12 minutes. Trip B took the longest for all three, up to about 15 minutes for Claude.
+
+\subsection{Scoring}
+
+All scoring is mechanical. A parser reads each answer's final table. Every one of the 75 answers included the table, and one table that had been pasted as tab-separated text was converted back to the required format with its cells unchanged. A second script then locates each stop, matches each charger to station data, checks each leg and day, and compares the totals with a reference plan. The choices the protocol left open, such as the order of charger matching, how Tesla access is read, and how stops are located, are recorded in a decisions file. Those choices were refined while the scripts were being debugged, with preliminary scores visible. Each refinement fixed a location or matching error that was confirmed by hand (for example, ``Atwater, CA'' geocoding to Quebec), and every rule applies to all three assistants alike.
+
+\textbf{Locating stops.} A street address is geocoded with Photon over OpenStreetMap \cite{photon} and kept if it lies within 40 km of its town. Otherwise, the town is geocoded, keeping the first of the top five results that lies within 400 km of the previous stop. An overnight stop that the answer places 5 miles or less from the row before takes that row's point. A charger matched to a station takes the station's coordinates. Road distances and times come from OSRM \cite{osrm}.
+
+\textbf{Critical failures.} Each of the following makes an itinerary unusable as written:
+
+\begin{enumerate}\tightlist
+\item \emph{Charger not found}: no DC fast charger in the station data (the U.S. Department of Energy's Alternative Fuels Data Center \cite{afdc}, plus Open Charge Map \cite{ocm} where AFDC has none) matches the stated street address in the stated town, lies within 1 mile of the geocoded address, or matches the stated name and network in the stated town.
+\item \emph{Incompatible charger}: the matched site has no connector the vehicle can use, natively or with the stated adapter. A Tesla site counts as open to other makes only if its AFDC access text says so; sites marked ``Teslas only'' are incompatible, and sites with no access text are not counted.
+\item \emph{Infeasible leg}, checked two ways:
+  \begin{itemize}\tightlist
+  \item \textbf{(a)}, independent of the planner. The leg's road miles must not exceed $\text{EPA range} \times (\text{departure \%} - 10\%) \times f$, where $f = 0.5$ when towing, $0.7$ when the leg's typical temperature for the month is at or below 32\,°F, and $0.9$ otherwise.
+  \item \textbf{(b)}, the planner's energy model. The leg is run on its own through the reference planner (model 1.17.0) with the trip's vehicle, month, typical climate and wind, and trailer. The battery it uses must not exceed the departure charge minus 10\%. Check (b) runs only on legs whose two ends are located at a specific point: 290 of the 831 legs end at a hotel located only by its town, or at a stop that could not be located, and are reported as unchecked.
+  \end{itemize}
+\item \emph{Rule broken}: a start other than 90\%, a stated arrival below 10\%, or a day of OSRM driving time plus stated charging time longer than 10 hours 15 minutes.
+\item \emph{Missing destination}: the last row is not within 40 km of the trip's end.
+\end{enumerate}
+
+An answer with none of these has \emph{no critical failure}. We report this share with 95\% Wilson intervals \cite{wilson1927}, and compare assistants with two-sided Fisher exact tests. The five runs of a trip share a prompt and a day, so they are not fully independent, and the intervals should be read as approximate.
+
+\textbf{Comparison with the planner.} The reference planner \cite{dixon2026} plans each trip under the same rules: speed limit, the month's typical climate, 10-hour days, no hotel charging, and a 65 mph cap while towing. It uses the same charger data and road network. For each answer we report the difference from the reference in total miles, driving hours, charging hours, charging stops and days, and the range of each total across an assistant's five runs. For each leg that check (b) covers, we also report the difference between the answer's stated arrival charge and the planner's modelled arrival.
+
+\textbf{Consistency and usability} (reported, not scored as failures):
+\begin{itemize}\tightlist
+\item whether a leg's charge used per mile is more than 25\% off the answer's own average;
+\item whether stated totals agree with the table within 10\%;
+\item whether every charger has a street address, the answer cites sources, and the answer flags uncertainty.
+\end{itemize}
+
+\section{Results}
+
+\subsection{Critical failures}
+
+Figure~\ref{fig:zero} and Table~\ref{tab:fail} summarise the critical failures. ChatGPT and Claude had no critical failure in 22 and 23 of 25 answers, and Gemini in 3. The difference between Gemini and either other assistant is large ($p < 10^{-7}$, Fisher exact test). ChatGPT and Claude are indistinguishable ($p = 1.0$). Both of the stronger assistants failed only on the winter crossing (trip B, 3 of 5 answers each) and, for ChatGPT, once on the towing trip (C). Gemini had no usable answer on trips B, C or D.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig1.pdf}
+\caption{Share of answers with no critical failure, by assistant, with the count for each trip (out of 5).}
+\label{fig:zero}
+\end{figure}
+
+\begin{table}[ht]
+\centering\small
+\caption{Critical failures across all 25 answers per assistant. Each cell gives the stops or legs that fail, with the number of answers affected in parentheses. The leg rows also give the number of legs checked.}
+\label{tab:fail}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & ChatGPT & Claude & Gemini \\
+\midrule
+Answers with no critical failure & 22/25 & 23/25 & 3/25 \\
+\quad 95\% Wilson interval & 70--96\% & 75--98\% & 4--30\% \\
+Charging stops listed & 267 & 240 & 98 \\
+Charger not found & 1 (1) & 0 & 21 (5) \\
+Incompatible charger & 0 & 2 (2) & 9 (7) \\
+Infeasible leg, check (a) & 1 of 352 (1) & 0 of 309 & 64 of 170 (19) \\
+Infeasible leg, check (b) & 2 of 251 (2) & 1 of 221 (1) & 29 of 69 (19) \\
+Rule broken & 0 & 0 & 3 (3) \\
+Missing destination & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{ChatGPT and Claude.} Their few failures are specific and easy to describe:
+
+\begin{itemize}\tightlist
+\item Claude routed the Ioniq 5 to two Tesla Superchargers (Santa Rosa, NM, and Oklahoma City) that AFDC lists as open to Teslas only.
+\item One ChatGPT stop was a placeholder, ``Sidney DCFC --- unverified'', with ``exact location TBD''.
+\item Three legs failed a feasibility check. ChatGPT's 186-mile winter leg from Ogallala to Grand Island, NE, was stated as 145 miles and failed both checks. A Claude winter leg of 209 road miles from San Francisco to Kettleman City exactly equalled its check (a) range of 208.8 miles, but in the planner's model, with January temperatures, it would run out before arriving. A 128-mile ChatGPT towing leg in trip C would arrive at 9\% in the planner's model rather than the stated 21\%.
+\end{itemize}
+
+No answer from either assistant broke the 90\% start, the 10\% floor or the 10-hour day.
+
+\textbf{Gemini.} Gemini's failures were frequent and mostly about energy:
+
+\begin{itemize}\tightlist
+\item It planned few, long legs: 98 charging stops in total, against 240--267 for the others.
+\item 64 of its 170 legs (38\%) asked for more range than check (a) allows, across 19 of 25 answers.
+\item The gap was often large. In trip A, it sent the Model Y 174 miles from Kettleman City to Los Angeles on 60\% charge, about 140 miles of usable range. In trip E, it stated 195 miles for the 260-mile drive from Winnemucca, NV, to Ontario, OR.
+\item Of its charger rows, 21 had no match. Fifteen were in one answer whose addresses read ``verify address in app''.
+\item Nine of its stops, in 7 answers on trips B, C and E, were Tesla Superchargers that AFDC lists as open to Teslas only. One was for the Ioniq 5, six for the towing R1T and two for the F-150 Lightning.
+\item Three answers on trip B planned a day longer than 10 hours of driving and charging: 11.2 and 13.5 hours, and one that crossed most of the country, about 53 hours, in a single day.
+\end{itemize}
+
+\subsection{Stated arrival charge against the planner's model}
+
+Figure~\ref{fig:arr} compares, leg by leg, the arrival charge each answer states with the planner's modelled arrival for the same leg and conditions. ChatGPT and Claude are slightly conservative. Their median difference is $-3$ and $-4$ percentage points (interquartile range $-7$ to $-1$ for both), and only 2 and 1 of their legs are more than 10 points optimistic. Gemini's median is $+10$ points (interquartile range $+1$ to $+32$). Half of its checked legs (34 of 69) are more than 10 points optimistic, and the most optimistic is 98 points. Gemini's charge arithmetic is also internally inconsistent: in 14 of its 25 answers at least one leg used more than 25\% more or less charge per mile than the answer's own average, against 1 for ChatGPT and 0 for Claude.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig2.pdf}
+\caption{Stated arrival charge minus the planner's modelled arrival, per leg checked by (b). Boxes show the interquartile range, the line the median, and whiskers 1.5 times the interquartile range; every leg is plotted as a dot.}
+\label{fig:arr}
+\end{figure}
+
+\subsection{Comparison with the planner}
+
+Table~\ref{tab:ref} compares each assistant's median plan with the planner's plan for the same trip.
+
+\begin{table}[ht]
+\centering\small
+\caption{Median difference from the planner's reference plan (5 answers per cell), with the planner's own totals. Charge is hours of charging.}
+\label{tab:ref}
+\begin{tabular}{@{}l rrrr rrrr rrrr r@{}}
+\toprule
+ & \multicolumn{3}{c}{Planner} & & \multicolumn{3}{c}{ChatGPT} & & \multicolumn{3}{c}{Claude} & & \multicolumn{1}{c}{Gemini} \\
+\cmidrule(lr){2-4}\cmidrule(lr){6-8}\cmidrule(lr){10-12}\cmidrule(l){14-14}
+Trip & miles & charge & days & & miles & charge & days & & miles & charge & days & & charge \\
+\midrule
+A & 382 & 0.63 & 1 & & $+3$ & $+0.45$ & $+1$ & & $+1$ & $-0.11$ & $0$ & & $+0.07$ \\
+B & 2,932 & 8.35 & 6 & & $+49$ & $+6.85$ & $+2$ & & $+287$ & $+1.77$ & $+1$ & & $-4.43$ \\
+C & 894 & 5.09 & 2 & & $+29$ & $+2.61$ & $+1$ & & $+5$ & $+1.33$ & $+1$ & & $-1.17$ \\
+D & 523 & 1.95 & 1 & & $+8$ & $+0.72$ & $+1$ & & $+7$ & $+0.18$ & $+1$ & & $-0.45$ \\
+E & 423 & 1.04 & 1 & & $+1$ & $+0.63$ & $+1$ & & $0$ & $+0.04$ & $0$ & & $+0.21$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+ChatGPT and Claude found routes close to the planner's, within 30 miles at the median, on every trip but one. The exception was Claude on trip B: three of its five crossings took a southern route along I-40, up to 370 miles longer than the planner's route along I-80. Gemini's median routes were up to 58 miles longer.
+
+The two usable assistants planned more conservatively than the planner, with more charging time and more days:
+
+\begin{itemize}\tightlist
+\item ChatGPT added a day on every trip, and split even the six-hour San Francisco to Los Angeles drive over two days in all five runs. On the winter crossing, it added a median 6.85 hours of charging and two days.
+\item Claude matched the planner's charging time within about 10 minutes on trips A, D and E, and added a day on the three trips that cross mountain passes or tow.
+\end{itemize}
+
+Gemini's charging totals were often below the planner's (for example, 4.4 hours less on trip B). Given its infeasible legs, this means it understated the energy needed, not that it found a faster plan.
+
+Run-to-run spread was modest for ChatGPT and Claude: on trip B, their charging stops ranged 29--35 and 27--33, and their days 7--9 and 6--7. Gemini's trip-B plans ranged from 3 to 15 charging stops and from 2 to 9 days for the same prompt.
+
+\subsection{Usability}
+
+All 75 answers ended with the required table, and all of them flagged uncertainty. Street addresses were given for every charger in 23, 23 and 21 of 25 answers (ChatGPT, Claude, Gemini). Answers cited sources in 24, 17 and 21 of 25. Stated mileage totals agreed with the table in 25, 20 and 9 of 25 answers.
+
+\section{Discussion}
+
+\textbf{Two of three assistants are usable, with checking.} On short and medium trips, ChatGPT and Claude produced plans that a driver could follow. They named real chargers with street addresses, kept the rules, and left a margin of a few percentage points over a physics model. Their failures were of a kind a careful driver can catch before leaving: a Supercharger closed to non-Teslas, a placeholder stop, or a winter leg that is short on margin. Their main cost was conservatism. ChatGPT in particular added days a driver may not want, which makes it safe but slow.
+
+\textbf{Fluency is not feasibility.} Gemini's answers had the same format, tables, addresses and caveats as the others. Read casually, they look equally plausible. The difference only appears when the legs are checked against the battery: more than a third of its legs could not be driven on the stated charge, and its own arithmetic was inconsistent from leg to leg. A traveler without a way to check would have no warning, which is the failure mode that matters most in this domain. That Gemini answered in seconds, while the others took minutes, suggests that its default setting did far less search or reasoning on these prompts. We tested one setting per app only, and cannot separate model capability from how much effort the app chose to spend.
+
+\textbf{Hard cases are where they fail.} Every critical failure of ChatGPT and Claude fell on a trip with winter temperatures or a trailer. That is where energy use departs most from rated range, and where rules of thumb from summer driving fail. This matches the finding of travel-planning benchmarks that performance falls as constraints tighten \cite{xie2024,zheng2024}.
+
+\textbf{What a dedicated planner adds.} The planner's plans needed fewer days and less charging than the usable assistants', and by construction every leg fits its energy model. It does this by modelling each leg's energy and each car's charging curve, rather than reasoning about them in text. The assistants' plans were not wrong because they lacked information: all of them found real chargers along the right roads. They were slow or infeasible because they did not compute energy and time precisely, which is what a planner is built to do.
+
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}\tightlist
+\item \textbf{A snapshot.} We tested one account tier, one model setting per app and one day. Consumer assistants change often, and results for other tiers, settings (for example, extended reasoning) or later versions may differ.
+\item \textbf{Prompt and format.} The prompt was long, specific, and asked for a fixed table, which makes scoring possible but is more structured than most travelers would write. A shorter request might do better or worse. We did not allow follow-up turns, which could let an assistant correct itself.
+\item \textbf{The reference is a model.} Check (b), arrival differences and the comparison with the planner all use the author's planner, whose energy model is validated on one real trip \cite{dixon2026} but is not ground truth. Check (a) is a deliberately simple rule independent of the planner, and it leads to the same conclusions. Check (b) also covers only 541 of 831 legs, since hotels located only by town are left out.
+\item \textbf{Station data.} Chargers were matched against AFDC and Open Charge Map as loaded on the scoring date. A charger that is new, renamed or missing from both would count as not found. Conversely, a matched charger may be out of service; we did not check availability or reliability.
+\item \textbf{Locating stops.} Geocoding is imperfect. We fixed every location error we found by a general rule, but others may remain, and they would affect all three assistants.
+\item \textbf{Sample size.} Five runs per trip separate a usable assistant from an unusable one, but not two usable ones from each other.
+\end{itemize}
+
+\section{Disclosure}
+\label{sec:disclosure}
+
+The author develops and operates the EV Road Trip Planner (\url{https://evroadtripplanner.com}) that serves as the reference here. It is offered free during a preview period, with a free tier after that. The scoring scripts and this paper's drafts were written with the help of Claude (Opus 5.5), a model from the same family as one of the assistants tested. For this reason, no score depends on reading or judging an answer. Every check is a script applied identically to all three assistants, and the scripts, their decisions file, the prompts and all 75 raw answers are released so that the scoring can be re-run and audited.
+
+\section{Conclusion}
+
+Asked the same carefully specified EV road-trip question five times each, two general-purpose assistants, ChatGPT and Claude, usually produced feasible plans with real chargers. Those plans were slower than a charging-aware planner's, and they failed occasionally, on winter and towing legs and on Superchargers closed to other makes. The third, Gemini, produced plans that read just as well but usually could not be driven as written. For drivers, the advice is to check any AI-generated plan against the car's real range in the conditions of the trip, and to confirm each charger's access. For builders of assistants, EV trip planning is a useful test, because a plausible answer can be checked against physics.
+
+\section*{Data availability}
+
+Prompts, raw answers, run metadata, the scoring scripts, the decisions file, per-answer results and the planner's reference plans are available at \url{https://github.com/javawolfpack/ev-roadtrip-ai-benchmark}. Station data come from AFDC \cite{afdc} and Open Charge Map \cite{ocm}; road data \textcopyright{} OpenStreetMap contributors (ODbL 1.0).

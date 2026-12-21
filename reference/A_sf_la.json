@@ -1,0 +1,42 @@
+{
+ "trip": "A_sf_la",
+ "vehicle": "Tesla Model Y Long Range AWD (2025)",
+ "adapters": [
+  "CCS1"
+ ],
+ "miles": 382,
+ "drive_h": 5.77,
+ "charge_h": 0.63,
+ "stops": 2,
+ "days": 1,
+ "elapsed_h": 6.4,
+ "min_soc": 20.0,
+ "charges": [
+  {
+   "name": "Coalinga, CA Rechargery Relay - W Dorris Ave",
+   "lat": 36.254873,
+   "lon": -120.248694,
+   "networks": [
+    "ChargePoint Network",
+    "IONNA"
+   ],
+   "arrive": 22.0,
+   "depart": 58.0,
+   "min": 19
+  },
+  {
+   "name": "Bakersfield, CA \u2013 Copus Road - Tesla Supercharger",
+   "lat": 35.094568,
+   "lon": -119.040133,
+   "networks": [
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 58.0,
+   "min": 19
+  }
+ ],
+ "plan_s": 59,
+ "model_version": "1.17.0",
+ "run_at": "2026-12-20 17:35 UTC"
+}

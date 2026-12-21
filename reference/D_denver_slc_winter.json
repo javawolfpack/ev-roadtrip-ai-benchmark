@@ -1,0 +1,63 @@
+{
+ "trip": "D_denver_slc_winter",
+ "vehicle": "Chevrolet Equinox EV FWD (2026)",
+ "adapters": [
+  "NACS"
+ ],
+ "miles": 523,
+ "drive_h": 7.45,
+ "charge_h": 1.95,
+ "stops": 4,
+ "days": 1,
+ "elapsed_h": 9.4,
+ "min_soc": 20.0,
+ "charges": [
+  {
+   "name": "Laramie, WY - Tesla Supercharger",
+   "lat": 41.325104,
+   "lon": -105.618097,
+   "networks": [
+    "Tesla"
+   ],
+   "arrive": 24.0,
+   "depart": 72.0,
+   "min": 29
+  },
+  {
+   "name": "Kroger-City Market 412 (Rawlins, WY)",
+   "lat": 41.7951,
+   "lon": -107.21669,
+   "networks": [
+    "Electrify America"
+   ],
+   "arrive": 20.0,
+   "depart": 80.0,
+   "min": 37
+  },
+  {
+   "name": "Flying J 764",
+   "lat": 41.609539,
+   "lon": -109.231247,
+   "networks": [
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 76.0,
+   "min": 33
+  },
+  {
+   "name": "Flying J 761",
+   "lat": 41.26487,
+   "lon": -110.97787,
+   "networks": [
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 52.0,
+   "min": 18
+  }
+ ],
+ "plan_s": 75,
+ "model_version": "1.17.0",
+ "run_at": "2026-12-20 21:20 UTC"
+}

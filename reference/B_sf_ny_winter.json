@@ -1,0 +1,334 @@
+{
+ "trip": "B_sf_ny_winter",
+ "vehicle": "Hyundai Ioniq 5 AWD (19inch Wheels) (2026)",
+ "adapters": [
+  "CCS1"
+ ],
+ "miles": 2932,
+ "drive_h": 42.32,
+ "charge_h": 8.35,
+ "stops": 28,
+ "days": 6,
+ "elapsed_h": 124.3,
+ "min_soc": 20.0,
+ "charges": [
+  {
+   "name": "ARCO - Tesla Supercharger",
+   "lat": 39.094979,
+   "lon": -120.951937,
+   "networks": [
+    "Tesla"
+   ],
+   "arrive": 22.0,
+   "depart": 56.0,
+   "min": 12
+  },
+  {
+   "name": "Truckee, CA - Deerfield Drive - Tesla Supercharger",
+   "lat": 39.322725,
+   "lon": -120.226024,
+   "networks": [
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 76.0,
+   "min": 18
+  },
+  {
+   "name": "Safeway 4160 (Lovelock, NV)",
+   "lat": 40.18013,
+   "lon": -118.47624,
+   "networks": [
+    "Electrify America"
+   ],
+   "arrive": 20.0,
+   "depart": 60.0,
+   "min": 13
+  },
+  {
+   "name": "Winnemucca, NV - Tesla Supercharger",
+   "lat": 40.958749,
+   "lon": -117.746533,
+   "networks": [
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 82.0,
+   "min": 21
+  },
+  {
+   "name": "Carlin, NV - Tesla Supercharger",
+   "lat": 40.7203773,
+   "lon": -116.1064422,
+   "networks": [
+    "IONNA",
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 64.0,
+   "min": 14
+  },
+  {
+   "name": "Flying J 692",
+   "lat": 41.097538,
+   "lon": -114.958528,
+   "networks": [
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 54.0,
+   "min": 12
+  },
+  {
+   "name": "Wendover Community Center",
+   "lat": 40.738347,
+   "lon": -114.059017,
+   "networks": [
+    "Shell Recharge Solutions (US)",
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 78.0,
+   "min": 19
+  },
+  {
+   "name": "Tooele, UT - Tesla Supercharger",
+   "lat": 40.684481,
+   "lon": -112.268884,
+   "networks": [
+    "Tesla",
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 82.0,
+   "min": 21
+  },
+  {
+   "name": "Flying J 761",
+   "lat": 41.26487,
+   "lon": -110.97787,
+   "networks": [
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 74.0,
+   "min": 17
+  },
+  {
+   "name": "Flying J 764",
+   "lat": 41.609539,
+   "lon": -109.231247,
+   "networks": [
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 80.0,
+   "min": 20
+  },
+  {
+   "name": "Kroger-City Market 412 (Rawlins, WY)",
+   "lat": 41.7951,
+   "lon": -107.21669,
+   "networks": [
+    "Electrify America"
+   ],
+   "arrive": 20.0,
+   "depart": 72.0,
+   "min": 16
+  },
+  {
+   "name": "Laramie, WY - Tesla Supercharger",
+   "lat": 41.325104,
+   "lon": -105.618097,
+   "networks": [
+    "Tesla"
+   ],
+   "arrive": 22.0,
+   "depart": 86.0,
+   "min": 30
+  },
+  {
+   "name": "Sidney, NE - Tesla Supercharger",
+   "lat": 41.115385,
+   "lon": -102.949662,
+   "networks": [
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 78.0,
+   "min": 24
+  },
+  {
+   "name": "Flying J 687",
+   "lat": 41.10096,
+   "lon": -100.7273,
+   "networks": [
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 84.0,
+   "min": 22
+  },
+  {
+   "name": "Pilot Travel Center 912",
+   "lat": 40.76035,
+   "lon": -98.58656,
+   "networks": [
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 74.0,
+   "min": 17
+  },
+  {
+   "name": "Casey's Lincoln #30 (Lincoln, NE)",
+   "lat": 40.81449,
+   "lon": -96.7491,
+   "networks": [
+    "Electrify America"
+   ],
+   "arrive": 20.0,
+   "depart": 56.0,
+   "min": 12
+  },
+  {
+   "name": "McMullen Ford",
+   "lat": 41.225128,
+   "lon": -95.849902,
+   "networks": [
+    "FORD_CHARGE"
+   ],
+   "arrive": 20.0,
+   "depart": 84.0,
+   "min": 23
+  },
+  {
+   "name": "Maverik Store 5284 (Waukee, IA)",
+   "lat": 41.574,
+   "lon": -93.85265,
+   "networks": [
+    "Electrify America"
+   ],
+   "arrive": 20.0,
+   "depart": 66.0,
+   "min": 15
+  },
+  {
+   "name": "Pilot Travel Center 495",
+   "lat": 41.6974218,
+   "lon": -92.3584634,
+   "networks": [
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 66.0,
+   "min": 15
+  },
+  {
+   "name": "IOWA80TRUCKSTOP DC 1",
+   "lat": 41.61937,
+   "lon": -90.782486,
+   "networks": [
+    "ChargePoint Network",
+    "Tesla",
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 74.0,
+   "min": 17
+  },
+  {
+   "name": "Flying J 644",
+   "lat": 41.368502,
+   "lon": -89.097334,
+   "networks": [
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 68.0,
+   "min": 15
+  },
+  {
+   "name": "Mr. Fuel Travel Center 719",
+   "lat": 41.56547,
+   "lon": -87.40296,
+   "networks": [
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 82.0,
+   "min": 21
+  },
+  {
+   "name": "Howe, IN - Gene Stratton Travel Plaza - Tesla Supercharger",
+   "lat": 41.74492,
+   "lon": -85.330148,
+   "networks": [
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 82.0,
+   "min": 21
+  },
+  {
+   "name": "Wyandot Service Plaza (Genoa, OH)",
+   "lat": 41.48961,
+   "lon": -83.37038,
+   "networks": [
+    "Electrify America",
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 70.0,
+   "min": 16
+  },
+  {
+   "name": "Broadview Heights, OH - Towpath Service Plaza - Tesla Supercharger",
+   "lat": 41.292252,
+   "lon": -81.676217,
+   "networks": [
+    "APPLEGREEN",
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 72.0,
+   "min": 16
+  },
+  {
+   "name": "Barkeyville, PA - Tesla Supercharger",
+   "lat": 41.204371,
+   "lon": -79.973415,
+   "networks": [
+    "Tesla"
+   ],
+   "arrive": 20.0,
+   "depart": 78.0,
+   "min": 19
+  },
+  {
+   "name": "Kwik Fill - Kylertown",
+   "lat": 40.9908994,
+   "lon": -78.1685123,
+   "networks": [
+    "FCN"
+   ],
+   "arrive": 20.0,
+   "depart": 76.0,
+   "min": 18
+  },
+  {
+   "name": "LOVE'S 324 - PA #324 DC2",
+   "lat": 41.026951,
+   "lon": -76.318227,
+   "networks": [
+    "ChargePoint Network"
+   ],
+   "arrive": 20.0,
+   "depart": 80.0,
+   "min": 20
+  }
+ ],
+ "plan_s": 266,
+ "model_version": "1.17.0",
+ "run_at": "2026-12-20 17:35 UTC"
+}
