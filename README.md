@@ -6,7 +6,7 @@ ChatGPT, Claude and Gemini were each asked, in their consumer web apps, to plan 
 
 | Assistant | Answers with no critical failure | Legs failing the EPA-range check |
 |---|---|---|
-| ChatGPT | 22 / 25 | 1 of 352 |
+| ChatGPT | 21 / 25 | 1 of 352 |
 | Claude | 23 / 25 | 0 of 309 |
 | Gemini | 3 / 25 | 64 of 170 |
 
@@ -18,7 +18,7 @@ ChatGPT, Claude and Gemini were each asked, in their consumer web apps, to plan 
 | `prompts/` | The five prompts (trips A–E), identical except for their first line |
 | `answers/` | All 75 raw answers, saved as Markdown, `<assistant>_<trip>_<run>.md` |
 | `runs.csv` | Metadata for each answer: the model name shown in the app, tier, date, time, settings and notes |
-| `reference/` | The planner's reference plan for each trip (model 1.17.0) |
+| `reference/` | The planner's reference plan for each trip (model 1.20.0) |
 | `scoring/parse_answers.py` | Reads each answer's final table |
 | `scoring/score.py` | All checks: chargers, compatibility, feasibility (a) and (b), rules, consistency, comparison with the reference |
 | `scoring/run_ref.py` | Makes the reference plans |

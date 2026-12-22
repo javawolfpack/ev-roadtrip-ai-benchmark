@@ -5,23 +5,23 @@
   "NACS"
  ],
  "miles": 423,
- "drive_h": 6.22,
- "charge_h": 1.04,
+ "drive_h": 6.2,
+ "charge_h": 1.06,
  "stops": 3,
  "days": 1,
  "elapsed_h": 7.3,
  "min_soc": 20.0,
  "charges": [
   {
-   "name": "Winnemucca, NV - Tesla Supercharger",
-   "lat": 40.958749,
-   "lon": -117.746533,
+   "name": "Pilot Travel Center 485",
+   "lat": 40.930969,
+   "lon": -117.803872,
    "networks": [
-    "Tesla"
+    "eVgo Network"
    ],
    "arrive": 22.0,
-   "depart": 50.0,
-   "min": 19
+   "depart": 52.0,
+   "min": 20
   },
   {
    "name": "Greenlots - 53219",
@@ -47,7 +47,7 @@
    "min": 17
   }
  ],
- "plan_s": 12,
- "model_version": "1.17.0",
- "run_at": "2026-12-20 21:21 UTC"
+ "plan_s": 16,
+ "model_version": "1.20.0",
+ "run_at": "2026-12-22 17:05 UTC"
 }

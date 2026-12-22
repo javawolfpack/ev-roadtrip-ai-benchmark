@@ -4,60 +4,61 @@
  "adapters": [
   "NACS"
  ],
- "miles": 523,
- "drive_h": 7.45,
- "charge_h": 1.95,
+ "miles": 529,
+ "drive_h": 8.11,
+ "charge_h": 1.58,
  "stops": 4,
  "days": 1,
- "elapsed_h": 9.4,
+ "elapsed_h": 9.7,
  "min_soc": 20.0,
  "charges": [
   {
-   "name": "Laramie, WY - Tesla Supercharger",
-   "lat": 41.325104,
-   "lon": -105.618097,
+   "name": "Edwards, CO - Tesla Supercharger",
+   "lat": 39.648563,
+   "lon": -106.587126,
+   "networks": [
+    "Electrify America",
+    "Tesla"
+   ],
+   "arrive": 30.0,
+   "depart": 76.0,
+   "min": 30
+  },
+  {
+   "name": "Pilot Travel Center 592 - eXtend",
+   "lat": 39.11254,
+   "lon": -108.64817,
+   "networks": [
+    "eVgo Network"
+   ],
+   "arrive": 20.0,
+   "depart": 58.0,
+   "min": 20
+  },
+  {
+   "name": "Thompson Springs",
+   "lat": 38.9712197,
+   "lon": -109.7163311,
+   "networks": [
+    "RED_E"
+   ],
+   "arrive": 20.0,
+   "depart": 56.0,
+   "min": 19
+  },
+  {
+   "name": "Wellington, UT - Tesla Supercharger",
+   "lat": 39.543877,
+   "lon": -110.689898,
    "networks": [
     "Tesla"
    ],
-   "arrive": 24.0,
-   "depart": 72.0,
-   "min": 29
-  },
-  {
-   "name": "Kroger-City Market 412 (Rawlins, WY)",
-   "lat": 41.7951,
-   "lon": -107.21669,
-   "networks": [
-    "Electrify America"
-   ],
    "arrive": 20.0,
-   "depart": 80.0,
-   "min": 37
-  },
-  {
-   "name": "Flying J 764",
-   "lat": 41.609539,
-   "lon": -109.231247,
-   "networks": [
-    "eVgo Network"
-   ],
-   "arrive": 20.0,
-   "depart": 76.0,
-   "min": 33
-  },
-  {
-   "name": "Flying J 761",
-   "lat": 41.26487,
-   "lon": -110.97787,
-   "networks": [
-    "eVgo Network"
-   ],
-   "arrive": 20.0,
-   "depart": 52.0,
-   "min": 18
+   "depart": 66.0,
+   "min": 26
   }
  ],
- "plan_s": 75,
- "model_version": "1.17.0",
- "run_at": "2026-12-20 21:20 UTC"
+ "plan_s": 14,
+ "model_version": "1.20.0",
+ "run_at": "2026-12-22 17:05 UTC"
 }

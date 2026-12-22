@@ -4,12 +4,12 @@
  "adapters": [
   "CCS1"
  ],
- "miles": 894,
- "drive_h": 14.46,
- "charge_h": 5.09,
- "stops": 13,
- "days": 2,
- "elapsed_h": 33.9,
+ "miles": 895,
+ "drive_h": 14.52,
+ "charge_h": 5.45,
+ "stops": 14,
+ "days": 3,
+ "elapsed_h": 48.9,
  "min_soc": 20.0,
  "charges": [
   {
@@ -19,21 +19,20 @@
    "networks": [
     "Tesla"
    ],
-   "arrive": 32.0,
-   "depart": 56.0,
-   "min": 15
+   "arrive": 30.0,
+   "depart": 72.0,
+   "min": 26
   },
   {
-   "name": "DC CORRIDOR LUCKYS SS DC1",
-   "lat": 39.308548,
-   "lon": -120.545709,
+   "name": "Truckee, CA - Deerfield Drive - Tesla Supercharger",
+   "lat": 39.322725,
+   "lon": -120.226024,
    "networks": [
-    "ChargePoint Network",
     "Tesla"
    ],
    "arrive": 20.0,
-   "depart": 70.0,
-   "min": 28
+   "depart": 58.0,
+   "min": 21
   },
   {
    "name": "Pilot Travel Center 340",
@@ -43,7 +42,7 @@
     "eVgo Network"
    ],
    "arrive": 20.0,
-   "depart": 58.0,
+   "depart": 60.0,
    "min": 21
   },
   {
@@ -54,8 +53,8 @@
     "Electrify America"
    ],
    "arrive": 20.0,
-   "depart": 64.0,
-   "min": 24
+   "depart": 66.0,
+   "min": 25
   },
   {
    "name": "Pilot Travel Center 485",
@@ -65,7 +64,7 @@
     "eVgo Network"
    ],
    "arrive": 20.0,
-   "depart": 58.0,
+   "depart": 60.0,
    "min": 21
   },
   {
@@ -76,8 +75,8 @@
     "Tesla"
    ],
    "arrive": 20.0,
-   "depart": 54.0,
-   "min": 19
+   "depart": 56.0,
+   "min": 20
   },
   {
    "name": "Carlin, NV - Tesla Supercharger",
@@ -88,8 +87,8 @@
     "Tesla"
    ],
    "arrive": 20.0,
-   "depart": 68.0,
-   "min": 26
+   "depart": 70.0,
+   "min": 28
   },
   {
    "name": "Flying J 692",
@@ -99,8 +98,19 @@
     "eVgo Network"
    ],
    "arrive": 20.0,
-   "depart": 88.0,
-   "min": 51
+   "depart": 86.0,
+   "min": 48
+  },
+  {
+   "name": "Cactus Pete's Casino",
+   "lat": 41.983905,
+   "lon": -114.670584,
+   "networks": [
+    "EVGateway"
+   ],
+   "arrive": 42.0,
+   "depart": 46.0,
+   "min": 12
   },
   {
    "name": "L172 PL1 TWIN FALLS",
@@ -122,8 +132,8 @@
     "Tesla"
    ],
    "arrive": 20.0,
-   "depart": 56.0,
-   "min": 20
+   "depart": 58.0,
+   "min": 21
   },
   {
    "name": "American Falls, ID - Tesla Supercharger",
@@ -133,8 +143,8 @@
     "Tesla"
    ],
    "arrive": 20.0,
-   "depart": 60.0,
-   "min": 21
+   "depart": 62.0,
+   "min": 23
   },
   {
    "name": "Flying J Travel Center 1043",
@@ -154,12 +164,12 @@
    "networks": [
     "Non-Networked"
    ],
-   "arrive": 22.0,
-   "depart": 60.0,
-   "min": 23
+   "arrive": 20.0,
+   "depart": 62.0,
+   "min": 25
   }
  ],
- "plan_s": 42,
- "model_version": "1.17.0",
- "run_at": "2026-12-20 17:35 UTC"
+ "plan_s": 37,
+ "model_version": "1.20.0",
+ "run_at": "2026-12-22 17:05 UTC"
 }

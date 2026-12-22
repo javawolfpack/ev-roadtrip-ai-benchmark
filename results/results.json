@@ -2161,7 +2161,7 @@
      "compatible": "yes",
      "lat": 35.404509,
      "lon": -94.522174,
-     "station": "Pilot Travel Center 196",
+     "station": "Pilot EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -3970,7 +3970,7 @@
      "compatible": "yes",
      "lat": 41.26487,
      "lon": -110.97787,
-     "station": "Flying J 761",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -4016,7 +4016,7 @@
      "compatible": "yes",
      "lat": 41.609539,
      "lon": -109.231247,
-     "station": "Flying J 764",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -4109,7 +4109,7 @@
      "compatible": "yes",
      "lat": 41.09903,
      "lon": -104.853135,
-     "station": "Flying J 759",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -6108,7 +6108,7 @@
      "compatible": "yes",
      "lat": 35.404509,
      "lon": -94.522174,
-     "station": "Pilot Travel Center 196",
+     "station": "Pilot EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -11405,12 +11405,13 @@
    "incompatible": [],
    "infeasible_a": [],
    "infeasible_b": [
+    2.0,
     8.0
    ],
    "rule_broken": [],
    "missing_destination": false
   },
-  "critical_count": 1,
+  "critical_count": 2,
   "consistency": {
    "implied_pct_per_mi": 0.6942,
    "legs_off_25pct": [],
@@ -11633,7 +11634,7 @@
      "compatible": "yes",
      "lat": 40.930969,
      "lon": -117.803872,
-     "station": "Pilot Travel Center 485",
+     "station": "Pilot EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -11696,7 +11697,7 @@
      "compatible": "yes",
      "lat": 41.097538,
      "lon": -114.958528,
-     "station": "Flying J 692",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -11878,11 +11879,11 @@
      "ok": true
     },
     "b": {
-     "used_pct": 78.0,
+     "used_pct": 82.0,
      "split": 0,
      "miles": 102.2,
-     "arrive_pct": 12.0,
-     "ok": true
+     "arrive_pct": 8.0,
+     "ok": false
     }
    },
    {
@@ -11900,10 +11901,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 58.0,
+     "used_pct": 62.0,
      "split": 0,
      "miles": 89.6,
-     "arrive_pct": 27.0,
+     "arrive_pct": 23.0,
      "ok": true
     }
    },
@@ -11944,10 +11945,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 36.0,
+     "used_pct": 38.0,
      "split": 0,
      "miles": 58.3,
-     "arrive_pct": 34.0,
+     "arrive_pct": 32.0,
      "ok": true
     }
    },
@@ -11996,10 +11997,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 86.0,
+     "used_pct": 90.0,
      "split": 1,
      "miles": 128.8,
-     "arrive_pct": 9.0,
+     "arrive_pct": 5.0,
      "ok": false
     }
    },
@@ -12018,10 +12019,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 34.0,
+     "used_pct": 36.0,
      "split": 0,
      "miles": 51.3,
-     "arrive_pct": 41.0,
+     "arrive_pct": 39.0,
      "ok": true
     }
    },
@@ -12040,10 +12041,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 66.0,
+     "used_pct": 70.0,
      "split": 0,
      "miles": 116.1,
-     "arrive_pct": 32.0,
+     "arrive_pct": 28.0,
      "ok": true
     }
    },
@@ -12092,10 +12093,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 36.0,
+     "used_pct": 38.0,
      "split": 0,
      "miles": 55.5,
-     "arrive_pct": 34.0,
+     "arrive_pct": 32.0,
      "ok": true
     }
    },
@@ -12114,10 +12115,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 44.0,
+     "used_pct": 46.0,
      "split": 0,
      "miles": 70.0,
-     "arrive_pct": 41.0,
+     "arrive_pct": 39.0,
      "ok": true
     }
    },
@@ -12136,10 +12137,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 72.0,
+     "used_pct": 76.0,
      "split": 0,
      "miles": 108.0,
-     "arrive_pct": 23.0,
+     "arrive_pct": 19.0,
      "ok": true
     }
    }
@@ -12370,7 +12371,7 @@
      "compatible": "yes",
      "lat": 40.930969,
      "lon": -117.803872,
-     "station": "Pilot Travel Center 485",
+     "station": "Pilot EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -12479,7 +12480,7 @@
      "compatible": "yes",
      "lat": 41.097538,
      "lon": -114.958528,
-     "station": "Flying J 692",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -12631,10 +12632,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 60.0,
+     "used_pct": 62.0,
      "split": 0,
      "miles": 86.6,
-     "arrive_pct": 30.0,
+     "arrive_pct": 28.0,
      "ok": true
     }
    },
@@ -12653,10 +12654,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 74.0,
+     "used_pct": 76.0,
      "split": 0,
      "miles": 76.7,
-     "arrive_pct": 16.0,
+     "arrive_pct": 14.0,
      "ok": true
     }
    },
@@ -12675,10 +12676,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 38.0,
+     "used_pct": 40.0,
      "split": 0,
      "miles": 69.8,
-     "arrive_pct": 42.0,
+     "arrive_pct": 40.0,
      "ok": true
     }
    },
@@ -12697,10 +12698,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 36.0,
+     "used_pct": 38.0,
      "split": 0,
      "miles": 58.3,
-     "arrive_pct": 29.0,
+     "arrive_pct": 27.0,
      "ok": true
     }
    },
@@ -12719,10 +12720,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 44.0,
+     "used_pct": 46.0,
      "split": 0,
      "miles": 68.1,
-     "arrive_pct": 36.0,
+     "arrive_pct": 34.0,
      "ok": true
     }
    },
@@ -12771,10 +12772,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 48.0,
+     "used_pct": 50.0,
      "split": 0,
      "miles": 69.9,
-     "arrive_pct": 27.0,
+     "arrive_pct": 25.0,
      "ok": true
     }
    },
@@ -12793,10 +12794,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 34.0,
+     "used_pct": 36.0,
      "split": 0,
      "miles": 51.3,
-     "arrive_pct": 31.0,
+     "arrive_pct": 29.0,
      "ok": true
     }
    },
@@ -12815,10 +12816,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 68.0,
+     "used_pct": 72.0,
      "split": 0,
      "miles": 117.4,
-     "arrive_pct": 27.0,
+     "arrive_pct": 23.0,
      "ok": true
     }
    },
@@ -12867,10 +12868,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 30.0,
+     "used_pct": 32.0,
      "split": 0,
      "miles": 48.4,
-     "arrive_pct": 35.0,
+     "arrive_pct": 33.0,
      "ok": true
     }
    },
@@ -12889,10 +12890,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 72.0,
+     "used_pct": 76.0,
      "split": 0,
      "miles": 108.0,
-     "arrive_pct": 23.0,
+     "arrive_pct": 19.0,
      "ok": true
     }
    }
@@ -13231,7 +13232,7 @@
      "compatible": "yes",
      "lat": 41.097538,
      "lon": -114.958528,
-     "station": "Flying J 692",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -13383,10 +13384,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 60.0,
+     "used_pct": 62.0,
      "split": 0,
      "miles": 76.8,
-     "arrive_pct": 30.0,
+     "arrive_pct": 28.0,
      "ok": true
     }
    },
@@ -13427,10 +13428,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 38.0,
+     "used_pct": 40.0,
      "split": 0,
      "miles": 69.8,
-     "arrive_pct": 42.0,
+     "arrive_pct": 40.0,
      "ok": true
     }
    },
@@ -13449,10 +13450,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 36.0,
+     "used_pct": 38.0,
      "split": 0,
      "miles": 58.3,
-     "arrive_pct": 49.0,
+     "arrive_pct": 47.0,
      "ok": true
     }
    },
@@ -13501,10 +13502,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 34.0,
+     "used_pct": 36.0,
      "split": 0,
      "miles": 54.1,
-     "arrive_pct": 46.0,
+     "arrive_pct": 44.0,
      "ok": true
     }
    },
@@ -13523,10 +13524,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 48.0,
+     "used_pct": 50.0,
      "split": 0,
      "miles": 71.6,
-     "arrive_pct": 32.0,
+     "arrive_pct": 30.0,
      "ok": true
     }
    },
@@ -13545,10 +13546,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 34.0,
+     "used_pct": 36.0,
      "split": 0,
      "miles": 51.3,
-     "arrive_pct": 46.0,
+     "arrive_pct": 44.0,
      "ok": true
     }
    },
@@ -13597,10 +13598,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 74.0,
+     "used_pct": 76.0,
      "split": 0,
      "miles": 113.6,
-     "arrive_pct": 16.0,
+     "arrive_pct": 14.0,
      "ok": true
     }
    },
@@ -13619,10 +13620,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 30.0,
+     "used_pct": 32.0,
      "split": 0,
      "miles": 48.4,
-     "arrive_pct": 40.0,
+     "arrive_pct": 38.0,
      "ok": true
     }
    },
@@ -13641,10 +13642,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 72.0,
+     "used_pct": 76.0,
      "split": 0,
      "miles": 108.0,
-     "arrive_pct": 20.0,
+     "arrive_pct": 16.0,
      "ok": true
     }
    }
@@ -13980,7 +13981,7 @@
      "compatible": "yes",
      "lat": 41.097538,
      "lon": -114.958528,
-     "station": "Flying J 692",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -14011,7 +14012,7 @@
      "compatible": "yes",
      "lat": 42.649501,
      "lon": -114.4428292,
-     "station": "Flying J 640",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -14193,10 +14194,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 58.0,
+     "used_pct": 60.0,
      "split": 0,
      "miles": 75.0,
-     "arrive_pct": 32.0,
+     "arrive_pct": 30.0,
      "ok": true
     }
    },
@@ -14215,10 +14216,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 50.0,
+     "used_pct": 52.0,
      "split": 0,
      "miles": 55.2,
-     "arrive_pct": 28.0,
+     "arrive_pct": 26.0,
      "ok": true
     }
    },
@@ -14237,10 +14238,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 38.0,
+     "used_pct": 40.0,
      "split": 0,
      "miles": 69.4,
-     "arrive_pct": 38.0,
+     "arrive_pct": 36.0,
      "ok": true
     }
    },
@@ -14259,10 +14260,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 36.0,
+     "used_pct": 38.0,
      "split": 0,
      "miles": 58.1,
-     "arrive_pct": 42.0,
+     "arrive_pct": 40.0,
      "ok": true
     }
    },
@@ -14281,10 +14282,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 46.0,
+     "used_pct": 50.0,
      "split": 0,
      "miles": 71.7,
-     "arrive_pct": 34.0,
+     "arrive_pct": 30.0,
      "ok": true
     }
    },
@@ -14333,10 +14334,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 48.0,
+     "used_pct": 50.0,
      "split": 0,
      "miles": 69.9,
-     "arrive_pct": 30.0,
+     "arrive_pct": 28.0,
      "ok": true
     }
    },
@@ -14355,10 +14356,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 34.0,
+     "used_pct": 36.0,
      "split": 0,
      "miles": 51.3,
-     "arrive_pct": 46.0,
+     "arrive_pct": 44.0,
      "ok": true
     }
    },
@@ -14377,10 +14378,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 70.0,
+     "used_pct": 76.0,
      "split": 0,
      "miles": 121.7,
-     "arrive_pct": 28.0,
+     "arrive_pct": 22.0,
      "ok": true
     }
    },
@@ -14429,10 +14430,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 36.0,
+     "used_pct": 38.0,
      "split": 0,
      "miles": 55.5,
-     "arrive_pct": 42.0,
+     "arrive_pct": 40.0,
      "ok": true
     }
    },
@@ -14451,10 +14452,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 44.0,
+     "used_pct": 46.0,
      "split": 0,
      "miles": 70.0,
-     "arrive_pct": 38.0,
+     "arrive_pct": 36.0,
      "ok": true
     }
    },
@@ -14473,10 +14474,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 16.0,
+     "used_pct": 18.0,
      "split": 0,
      "miles": 25.9,
-     "arrive_pct": 64.0,
+     "arrive_pct": 62.0,
      "ok": true
     }
    },
@@ -14495,10 +14496,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 56.0,
+     "used_pct": 60.0,
      "split": 0,
      "miles": 83.2,
-     "arrive_pct": 24.0,
+     "arrive_pct": 20.0,
      "ok": true
     }
    }
@@ -14513,11 +14514,13 @@
    "charger_not_found": [],
    "incompatible": [],
    "infeasible_a": [],
-   "infeasible_b": [],
+   "infeasible_b": [
+    2.0
+   ],
    "rule_broken": [],
    "missing_destination": false
   },
-  "critical_count": 0,
+  "critical_count": 1,
   "consistency": {
    "implied_pct_per_mi": 0.6498,
    "legs_off_25pct": [],
@@ -14835,7 +14838,7 @@
      "compatible": "yes",
      "lat": 41.097538,
      "lon": -114.958528,
-     "station": "Flying J 692",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -14866,7 +14869,7 @@
      "compatible": "yes",
      "lat": 42.649501,
      "lon": -114.4428292,
-     "station": "Flying J 640",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -14986,11 +14989,11 @@
      "ok": true
     },
     "b": {
-     "used_pct": 78.0,
+     "used_pct": 82.0,
      "split": 0,
      "miles": 102.2,
-     "arrive_pct": 12.0,
-     "ok": true
+     "arrive_pct": 8.0,
+     "ok": false
     }
    },
    {
@@ -15008,10 +15011,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 58.0,
+     "used_pct": 62.0,
      "split": 0,
      "miles": 91.1,
-     "arrive_pct": 22.0,
+     "arrive_pct": 18.0,
      "ok": true
     }
    },
@@ -15030,10 +15033,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 18.0,
+     "used_pct": 20.0,
      "split": 0,
      "miles": 31.0,
-     "arrive_pct": 47.0,
+     "arrive_pct": 45.0,
      "ok": true
     }
    },
@@ -15052,10 +15055,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 36.0,
+     "used_pct": 38.0,
      "split": 0,
      "miles": 58.3,
-     "arrive_pct": 39.0,
+     "arrive_pct": 37.0,
      "ok": true
     }
    },
@@ -15074,10 +15077,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 46.0,
+     "used_pct": 50.0,
      "split": 0,
      "miles": 71.7,
-     "arrive_pct": 34.0,
+     "arrive_pct": 30.0,
      "ok": true
     }
    },
@@ -15126,10 +15129,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 48.0,
+     "used_pct": 50.0,
      "split": 0,
      "miles": 71.6,
-     "arrive_pct": 27.0,
+     "arrive_pct": 25.0,
      "ok": true
     }
    },
@@ -15148,10 +15151,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 34.0,
+     "used_pct": 36.0,
      "split": 0,
      "miles": 51.3,
-     "arrive_pct": 41.0,
+     "arrive_pct": 39.0,
      "ok": true
     }
    },
@@ -15170,10 +15173,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 70.0,
+     "used_pct": 76.0,
      "split": 0,
      "miles": 121.7,
-     "arrive_pct": 25.0,
+     "arrive_pct": 19.0,
      "ok": true
     }
    },
@@ -15222,10 +15225,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 78.0,
-     "split": 0,
-     "miles": 123.9,
-     "arrive_pct": 17.0,
+     "used_pct": 82.0,
+     "split": 1,
+     "miles": 124.9,
+     "arrive_pct": 13.0,
      "ok": true
     }
    },
@@ -15244,10 +15247,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 72.0,
+     "used_pct": 76.0,
      "split": 0,
      "miles": 108.0,
-     "arrive_pct": 23.0,
+     "arrive_pct": 19.0,
      "ok": true
     }
    }
@@ -15721,7 +15724,7 @@
      "compatible": "yes",
      "lat": 39.11254,
      "lon": -108.64817,
-     "station": "Pilot Travel Center 592 - eXtend",
+     "station": "Pilot EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -20025,7 +20028,7 @@
      "compatible": "yes",
      "lat": 41.26487,
      "lon": -110.97787,
-     "station": "Flying J 761",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -20056,7 +20059,7 @@
      "compatible": "yes",
      "lat": 41.609539,
      "lon": -109.231247,
-     "station": "Flying J 764",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -20102,7 +20105,7 @@
      "compatible": "yes",
      "lat": 41.778,
      "lon": -107.31035,
-     "station": "Flying J 763",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -20164,7 +20167,7 @@
      "compatible": "yes",
      "lat": 41.09903,
      "lon": -104.853135,
-     "station": "Flying J 759",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -20478,7 +20481,7 @@
      "compatible": "yes",
      "lat": 41.56547,
      "lon": -87.40296,
-     "station": "Mr. Fuel Travel Center 719",
+     "station": "Mr. Fuel EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -20509,7 +20512,7 @@
      "compatible": "yes",
      "lat": 41.74338,
      "lon": -84.99968,
-     "station": "Pilot Travel Center 29",
+     "station": "Pilot EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -20651,7 +20654,7 @@
      "compatible": "yes",
      "lat": 41.027928,
      "lon": -77.523125,
-     "station": "Flying J 709",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -21768,7 +21771,7 @@
      "compatible": "yes",
      "lat": 41.609539,
      "lon": -109.231247,
-     "station": "Flying J 764",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -21799,7 +21802,7 @@
      "compatible": "yes",
      "lat": 41.778,
      "lon": -107.31035,
-     "station": "Flying J 763",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -21861,7 +21864,7 @@
      "compatible": "yes",
      "lat": 41.09903,
      "lon": -104.853135,
-     "station": "Flying J 759",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -22065,7 +22068,7 @@
      "compatible": "yes",
      "lat": 41.23561,
      "lon": -95.87878,
-     "station": "Pilot Travel Center 329",
+     "station": "Pilot EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -22195,23 +22198,23 @@
     "arrive": 16.0,
     "depart": 80.0,
     "charge_min": 23.0,
-    "lat": 41.3950651,
-    "lon": -88.4220291,
+    "lat": 41.3955374028987,
+    "lon": -88.42141804174787,
     "located": "matched station",
     "charger": {
      "found": true,
      "how": "street address in town",
      "network_match": true,
      "compatible": "yes",
-     "lat": 41.3950651,
-     "lon": -88.4220291,
-     "station": "Pilot Travel Center 483",
+     "lat": 41.3955374028987,
+     "lon": -88.42141804174787,
+     "station": "Pilot Travel Center #483",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
      ],
      "tesla_access": null,
-     "mi_away": 2.6,
+     "mi_away": 2.63,
      "candidates": 1
     }
    },
@@ -22980,7 +22983,7 @@
     "stated_mi": 134.0,
     "depart": 85.0,
     "arrive": 16.0,
-    "road_mi": 135.6,
+    "road_mi": 135.5,
     "road_h": 1.99,
     "temp_f": 25.8,
     "mi_used": "road",
@@ -22992,7 +22995,7 @@
     "b": {
      "used_pct": 68.0,
      "split": 0,
-     "miles": 135.6,
+     "miles": 135.5,
      "arrive_pct": 17.0,
      "ok": true
     }
@@ -25608,7 +25611,7 @@
      "compatible": "yes",
      "lat": 35.458313,
      "lon": -97.690119,
-     "station": "Flying J 703",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -25639,7 +25642,7 @@
      "compatible": "yes",
      "lat": 35.47544,
      "lon": -95.53805,
-     "station": "Flying J 702",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -27169,7 +27172,7 @@
      "compatible": "yes",
      "lat": 35.1276051,
      "lon": -118.4147754,
-     "station": "Flying J 1094",
+     "station": "Pilot EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -28867,7 +28870,7 @@
      "compatible": "yes",
      "lat": 39.61372,
      "lon": -119.26588,
-     "station": "Pilot Travel Center 340",
+     "station": "Pilot EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -28929,7 +28932,7 @@
      "compatible": "yes",
      "lat": 40.930969,
      "lon": -117.803872,
-     "station": "Pilot Travel Center 485",
+     "station": "Pilot EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -29006,7 +29009,7 @@
      "compatible": "yes",
      "lat": 41.097538,
      "lon": -114.958528,
-     "station": "Flying J 692",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -29037,7 +29040,7 @@
      "compatible": "yes",
      "lat": 42.649501,
      "lon": -114.4428292,
-     "station": "Flying J 640",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -29114,7 +29117,7 @@
      "compatible": "yes",
      "lat": 43.439586,
      "lon": -112.11484,
-     "station": "Flying J Travel Center 1043",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -29156,10 +29159,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 60.0,
+     "used_pct": 62.0,
      "split": 0,
      "miles": 84.4,
-     "arrive_pct": 30.0,
+     "arrive_pct": 28.0,
      "ok": true
     }
    },
@@ -29178,10 +29181,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 70.0,
+     "used_pct": 74.0,
      "split": 0,
      "miles": 110.9,
-     "arrive_pct": 25.0,
+     "arrive_pct": 21.0,
      "ok": true
     }
    },
@@ -29200,10 +29203,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 38.0,
+     "used_pct": 40.0,
      "split": 0,
      "miles": 60.5,
-     "arrive_pct": 27.0,
+     "arrive_pct": 25.0,
      "ok": true
     }
    },
@@ -29222,10 +29225,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 44.0,
+     "used_pct": 46.0,
      "split": 0,
      "miles": 68.1,
-     "arrive_pct": 28.0,
+     "arrive_pct": 26.0,
      "ok": true
     }
    },
@@ -29274,10 +29277,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 48.0,
+     "used_pct": 50.0,
      "split": 0,
      "miles": 71.5,
-     "arrive_pct": 27.0,
+     "arrive_pct": 25.0,
      "ok": true
     }
    },
@@ -29296,10 +29299,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 70.0,
+     "used_pct": 76.0,
      "split": 0,
      "miles": 121.7,
-     "arrive_pct": 30.0,
+     "arrive_pct": 24.0,
      "ok": true
     }
    },
@@ -29348,10 +29351,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 40.0,
+     "used_pct": 42.0,
      "split": 0,
      "miles": 64.6,
-     "arrive_pct": 30.0,
+     "arrive_pct": 28.0,
      "ok": true
     }
    },
@@ -29370,10 +29373,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 76.0,
+     "used_pct": 80.0,
      "split": 0,
      "miles": 113.2,
-     "arrive_pct": 24.0,
+     "arrive_pct": 20.0,
      "ok": true
     }
    }
@@ -29646,7 +29649,7 @@
      "compatible": "yes",
      "lat": 41.097538,
      "lon": -114.958528,
-     "station": "Flying J 692",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -29827,10 +29830,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 60.0,
+     "used_pct": 62.0,
      "split": 0,
      "miles": 84.4,
-     "arrive_pct": 30.0,
+     "arrive_pct": 28.0,
      "ok": true
     }
    },
@@ -29849,10 +29852,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 54.0,
+     "used_pct": 56.0,
      "split": 0,
      "miles": 82.6,
-     "arrive_pct": 26.0,
+     "arrive_pct": 24.0,
      "ok": true
     }
    },
@@ -29871,10 +29874,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 54.0,
+     "used_pct": 56.0,
      "split": 0,
      "miles": 89.4,
-     "arrive_pct": 22.0,
+     "arrive_pct": 20.0,
      "ok": true
     }
    },
@@ -29893,10 +29896,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 48.0,
+     "used_pct": 50.0,
      "split": 0,
      "miles": 72.6,
-     "arrive_pct": 14.0,
+     "arrive_pct": 12.0,
      "ok": true
     }
    },
@@ -29945,10 +29948,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 48.0,
+     "used_pct": 50.0,
      "split": 0,
      "miles": 71.5,
-     "arrive_pct": 28.0,
+     "arrive_pct": 26.0,
      "ok": true
     }
    },
@@ -29967,10 +29970,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 66.0,
+     "used_pct": 70.0,
      "split": 0,
      "miles": 116.1,
-     "arrive_pct": 26.0,
+     "arrive_pct": 22.0,
      "ok": true
     }
    },
@@ -30019,10 +30022,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 62.0,
+     "used_pct": 64.0,
      "split": 0,
      "miles": 97.8,
-     "arrive_pct": 24.0,
+     "arrive_pct": 22.0,
      "ok": true
     }
    },
@@ -30041,10 +30044,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 50.0,
+     "used_pct": 52.0,
      "split": 0,
      "miles": 77.2,
-     "arrive_pct": 22.0,
+     "arrive_pct": 20.0,
      "ok": true
     }
    },
@@ -30063,10 +30066,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 40.0,
+     "used_pct": 42.0,
      "split": 0,
      "miles": 56.9,
-     "arrive_pct": 22.0,
+     "arrive_pct": 20.0,
      "ok": true
     }
    }
@@ -30199,7 +30202,7 @@
      "compatible": "yes",
      "lat": 39.5590145,
      "lon": -119.4898624,
-     "station": "Pilot Flying J - 1359",
+     "station": "One9 EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -30371,7 +30374,7 @@
      "compatible": "yes",
      "lat": 41.097538,
      "lon": -114.958528,
-     "station": "Flying J 692",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -30434,7 +30437,7 @@
      "compatible": "yes",
      "lat": 42.649501,
      "lon": -114.4428292,
-     "station": "Flying J 640",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -30584,10 +30587,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 60.0,
+     "used_pct": 62.0,
      "split": 0,
      "miles": 84.4,
-     "arrive_pct": 30.0,
+     "arrive_pct": 28.0,
      "ok": true
     }
    },
@@ -30606,10 +30609,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 62.0,
+     "used_pct": 66.0,
      "split": 0,
      "miles": 98.0,
-     "arrive_pct": 26.0,
+     "arrive_pct": 22.0,
      "ok": true
     }
    },
@@ -30628,10 +30631,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 46.0,
+     "used_pct": 48.0,
      "split": 0,
      "miles": 74.6,
-     "arrive_pct": 29.0,
+     "arrive_pct": 27.0,
      "ok": true
     }
    },
@@ -30650,10 +30653,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 48.0,
+     "used_pct": 50.0,
      "split": 0,
      "miles": 72.6,
-     "arrive_pct": 27.0,
+     "arrive_pct": 25.0,
      "ok": true
     }
    },
@@ -30702,10 +30705,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 34.0,
+     "used_pct": 36.0,
      "split": 0,
      "miles": 49.2,
-     "arrive_pct": 28.0,
+     "arrive_pct": 26.0,
      "ok": true
     }
    },
@@ -30724,10 +30727,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 48.0,
+     "used_pct": 50.0,
      "split": 0,
      "miles": 71.6,
-     "arrive_pct": 32.0,
+     "arrive_pct": 30.0,
      "ok": true
     }
    },
@@ -30746,10 +30749,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 42.0,
+     "used_pct": 44.0,
      "split": 0,
      "miles": 67.3,
-     "arrive_pct": 53.0,
+     "arrive_pct": 51.0,
      "ok": true
     }
    },
@@ -30768,10 +30771,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 28.0,
+     "used_pct": 30.0,
      "split": 0,
      "miles": 54.6,
-     "arrive_pct": 27.0,
+     "arrive_pct": 25.0,
      "ok": true
     }
    },
@@ -30790,10 +30793,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 60.0,
+     "used_pct": 62.0,
      "split": 0,
      "miles": 91.3,
-     "arrive_pct": 28.0,
+     "arrive_pct": 26.0,
      "ok": true
     }
    },
@@ -30842,10 +30845,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 32.0,
+     "used_pct": 34.0,
      "split": 0,
      "miles": 51.8,
-     "arrive_pct": 58.0,
+     "arrive_pct": 56.0,
      "ok": true
     }
    },
@@ -30864,10 +30867,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 56.0,
+     "used_pct": 60.0,
      "split": 0,
      "miles": 83.2,
-     "arrive_pct": 29.0,
+     "arrive_pct": 25.0,
      "ok": true
     }
    }
@@ -31094,7 +31097,7 @@
      "compatible": "yes",
      "lat": 40.930969,
      "lon": -117.803872,
-     "station": "Pilot Travel Center 485",
+     "station": "Pilot EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -31203,7 +31206,7 @@
      "compatible": "yes",
      "lat": 41.097538,
      "lon": -114.958528,
-     "station": "Flying J 692",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -31266,7 +31269,7 @@
      "compatible": "yes",
      "lat": 42.649501,
      "lon": -114.4428292,
-     "station": "Flying J 640",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -31447,10 +31450,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 16.0,
+     "used_pct": 18.0,
      "split": 0,
      "miles": 23.8,
-     "arrive_pct": 74.0,
+     "arrive_pct": 72.0,
      "ok": true
     }
    },
@@ -31469,10 +31472,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 58.0,
+     "used_pct": 60.0,
      "split": 0,
      "miles": 78.8,
-     "arrive_pct": 32.0,
+     "arrive_pct": 30.0,
      "ok": true
     }
    },
@@ -31491,10 +31494,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 54.0,
+     "used_pct": 58.0,
      "split": 0,
      "miles": 84.2,
-     "arrive_pct": 36.0,
+     "arrive_pct": 32.0,
      "ok": true
     }
    },
@@ -31513,10 +31516,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 54.0,
+     "used_pct": 56.0,
      "split": 0,
      "miles": 88.3,
-     "arrive_pct": 31.0,
+     "arrive_pct": 29.0,
      "ok": true
     }
    },
@@ -31535,10 +31538,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 44.0,
+     "used_pct": 46.0,
      "split": 0,
      "miles": 68.1,
-     "arrive_pct": 31.0,
+     "arrive_pct": 29.0,
      "ok": true
     }
    },
@@ -31587,10 +31590,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 34.0,
+     "used_pct": 36.0,
      "split": 0,
      "miles": 49.2,
-     "arrive_pct": 30.0,
+     "arrive_pct": 28.0,
      "ok": true
     }
    },
@@ -31609,10 +31612,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 48.0,
+     "used_pct": 50.0,
      "split": 0,
      "miles": 71.6,
-     "arrive_pct": 32.0,
+     "arrive_pct": 30.0,
      "ok": true
     }
    },
@@ -31631,10 +31634,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 42.0,
+     "used_pct": 44.0,
      "split": 0,
      "miles": 67.3,
-     "arrive_pct": 48.0,
+     "arrive_pct": 46.0,
      "ok": true
     }
    },
@@ -31653,10 +31656,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 28.0,
+     "used_pct": 30.0,
      "split": 0,
      "miles": 54.6,
-     "arrive_pct": 27.0,
+     "arrive_pct": 25.0,
      "ok": true
     }
    },
@@ -31749,10 +31752,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 50.0,
+     "used_pct": 52.0,
      "split": 0,
      "miles": 77.2,
-     "arrive_pct": 35.0,
+     "arrive_pct": 33.0,
      "ok": true
     }
    },
@@ -31771,10 +31774,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 40.0,
+     "used_pct": 42.0,
      "split": 0,
      "miles": 56.9,
-     "arrive_pct": 32.0,
+     "arrive_pct": 30.0,
      "ok": true
     }
    }
@@ -31907,7 +31910,7 @@
      "compatible": "yes",
      "lat": 39.5590145,
      "lon": -119.4898624,
-     "station": "Pilot Flying J - 1359",
+     "station": "One9 EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -31984,7 +31987,7 @@
      "compatible": "yes",
      "lat": 40.930969,
      "lon": -117.803872,
-     "station": "Pilot Travel Center 485",
+     "station": "Pilot EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -32046,7 +32049,7 @@
      "compatible": "yes",
      "lat": 41.097538,
      "lon": -114.958528,
-     "station": "Flying J 692",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -32077,7 +32080,7 @@
      "compatible": "yes",
      "lat": 42.649501,
      "lon": -114.4428292,
-     "station": "Flying J 640",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -32196,10 +32199,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 60.0,
+     "used_pct": 62.0,
      "split": 0,
      "miles": 84.4,
-     "arrive_pct": 30.0,
+     "arrive_pct": 28.0,
      "ok": true
     }
    },
@@ -32218,10 +32221,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 62.0,
+     "used_pct": 66.0,
      "split": 0,
      "miles": 98.0,
-     "arrive_pct": 23.0,
+     "arrive_pct": 19.0,
      "ok": true
     }
    },
@@ -32240,10 +32243,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 46.0,
+     "used_pct": 48.0,
      "split": 0,
      "miles": 74.6,
-     "arrive_pct": 24.0,
+     "arrive_pct": 22.0,
      "ok": true
     }
    },
@@ -32292,10 +32295,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 72.0,
+     "used_pct": 74.0,
      "split": 0,
      "miles": 107.7,
-     "arrive_pct": 18.0,
+     "arrive_pct": 16.0,
      "ok": true
     }
    },
@@ -32314,10 +32317,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 48.0,
+     "used_pct": 50.0,
      "split": 0,
      "miles": 71.5,
-     "arrive_pct": 32.0,
+     "arrive_pct": 30.0,
      "ok": true
     }
    },
@@ -32336,10 +32339,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 70.0,
+     "used_pct": 76.0,
      "split": 0,
      "miles": 121.7,
-     "arrive_pct": 20.0,
+     "arrive_pct": 14.0,
      "ok": true
     }
    },
@@ -32388,10 +32391,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 58.0,
+     "used_pct": 62.0,
      "split": 0,
      "miles": 95.1,
-     "arrive_pct": 27.0,
+     "arrive_pct": 23.0,
      "ok": true
     }
    },
@@ -32410,10 +32413,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 56.0,
+     "used_pct": 60.0,
      "split": 0,
      "miles": 83.3,
-     "arrive_pct": 29.0,
+     "arrive_pct": 25.0,
      "ok": true
     }
    }
@@ -39883,10 +39886,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 108.0,
+     "used_pct": 112.0,
      "split": 1,
      "miles": 131.4,
-     "arrive_pct": -18.0,
+     "arrive_pct": -22.0,
      "ok": false
     }
    },
@@ -39905,10 +39908,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 36.0,
+     "used_pct": 40.0,
      "split": 0,
      "miles": 68.4,
-     "arrive_pct": 44.0,
+     "arrive_pct": 40.0,
      "ok": true
     }
    },
@@ -40293,10 +40296,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 108.0,
+     "used_pct": 112.0,
      "split": 1,
      "miles": 130.4,
-     "arrive_pct": -18.0,
+     "arrive_pct": -22.0,
      "ok": false
     }
    },
@@ -40315,10 +40318,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 20.0,
+     "used_pct": 22.0,
      "split": 0,
      "miles": 40.2,
-     "arrive_pct": 65.0,
+     "arrive_pct": 63.0,
      "ok": true
     }
    },
@@ -40397,10 +40400,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 54.0,
+     "used_pct": 58.0,
      "split": 0,
      "miles": 80.6,
-     "arrive_pct": 31.0,
+     "arrive_pct": 27.0,
      "ok": true
     }
    }
@@ -40766,10 +40769,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 48.0,
+     "used_pct": 50.0,
      "split": 0,
      "miles": 69.5,
-     "arrive_pct": 42.0,
+     "arrive_pct": 40.0,
      "ok": true
     }
    },
@@ -40788,10 +40791,10 @@
      "ok": false
     },
     "b": {
-     "used_pct": 162.0,
-     "split": 2,
-     "miles": 235.3,
-     "arrive_pct": -82.0,
+     "used_pct": 202.0,
+     "split": 3,
+     "miles": 270.0,
+     "arrive_pct": -122.0,
      "ok": false
     }
    },
@@ -40840,10 +40843,10 @@
      "ok": false
     },
     "b": {
-     "used_pct": 130.0,
-     "split": 2,
-     "miles": 210.6,
-     "arrive_pct": -45.0,
+     "used_pct": 136.0,
+     "split": 3,
+     "miles": 211.0,
+     "arrive_pct": -51.0,
      "ok": false
     }
    },
@@ -40922,10 +40925,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 40.0,
+     "used_pct": 42.0,
      "split": 0,
      "miles": 56.9,
-     "arrive_pct": 45.0,
+     "arrive_pct": 43.0,
      "ok": true
     }
    }
@@ -40949,12 +40952,13 @@
     2.0,
     3.0,
     7.0,
-    10.0
+    10.0,
+    11.0
    ],
    "rule_broken": [],
    "missing_destination": false
   },
-  "critical_count": 7,
+  "critical_count": 8,
   "consistency": {
    "implied_pct_per_mi": 0.469,
    "legs_off_25pct": [
@@ -41300,10 +41304,10 @@
      "ok": false
     },
     "b": {
-     "used_pct": 146.0,
+     "used_pct": 152.0,
      "split": 2,
      "miles": 199.6,
-     "arrive_pct": -56.0,
+     "arrive_pct": -62.0,
      "ok": false
     }
    },
@@ -41322,10 +41326,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 82.0,
+     "used_pct": 88.0,
      "split": 1,
-     "miles": 129.2,
-     "arrive_pct": 0.0,
+     "miles": 129.7,
+     "arrive_pct": -6.0,
      "ok": false
     }
    },
@@ -41374,10 +41378,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 48.0,
+     "used_pct": 50.0,
      "split": 0,
      "miles": 69.9,
-     "arrive_pct": 37.0,
+     "arrive_pct": 35.0,
      "ok": true
     }
    },
@@ -41396,10 +41400,10 @@
      "ok": false
     },
     "b": {
-     "used_pct": 130.0,
-     "split": 2,
-     "miles": 209.6,
-     "arrive_pct": -45.0,
+     "used_pct": 136.0,
+     "split": 3,
+     "miles": 210.0,
+     "arrive_pct": -51.0,
      "ok": false
     }
    },
@@ -41448,10 +41452,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 78.0,
-     "split": 0,
-     "miles": 124.0,
-     "arrive_pct": 7.0,
+     "used_pct": 82.0,
+     "split": 1,
+     "miles": 125.0,
+     "arrive_pct": 3.0,
      "ok": false
     }
    },
@@ -41470,11 +41474,11 @@
      "ok": true
     },
     "b": {
-     "used_pct": 72.0,
+     "used_pct": 76.0,
      "split": 0,
      "miles": 108.8,
-     "arrive_pct": 13.0,
-     "ok": true
+     "arrive_pct": 9.0,
+     "ok": false
     }
    }
   ]
@@ -41808,10 +41812,10 @@
      "ok": false
     },
     "b": {
-     "used_pct": 126.0,
+     "used_pct": 128.0,
      "split": 2,
      "miles": 162.2,
-     "arrive_pct": -36.0,
+     "arrive_pct": -38.0,
      "ok": false
     }
    },
@@ -41860,10 +41864,10 @@
      "ok": true
     },
     "b": {
-     "used_pct": 34.0,
+     "used_pct": 36.0,
      "split": 0,
      "miles": 51.3,
-     "arrive_pct": 56.0,
+     "arrive_pct": 54.0,
      "ok": true
     }
    },
@@ -41912,10 +41916,10 @@
      "ok": false
     },
     "b": {
-     "used_pct": 104.0,
+     "used_pct": 108.0,
      "split": 1,
      "miles": 161.7,
-     "arrive_pct": -14.0,
+     "arrive_pct": -18.0,
      "ok": false
     }
    },
@@ -42134,10 +42138,10 @@
      "ok": false
     },
     "b": {
-     "used_pct": 114.0,
+     "used_pct": 120.0,
      "split": 1,
-     "miles": 229.7,
-     "arrive_pct": -24.0,
+     "miles": 243.2,
+     "arrive_pct": -30.0,
      "ok": false
     }
    },
@@ -42631,7 +42635,7 @@
      "compatible": "yes",
      "lat": 41.26487,
      "lon": -110.97787,
-     "station": "Flying J 761",
+     "station": "Flying J EV Charging Station",
      "station_network": "eVgo Network",
      "connectors": [
       "CCS1"
@@ -42673,10 +42677,10 @@
      "ok": false
     },
     "b": {
-     "used_pct": 114.0,
+     "used_pct": 120.0,
      "split": 1,
-     "miles": 229.7,
-     "arrive_pct": -24.0,
+     "miles": 243.2,
+     "arrive_pct": -30.0,
      "ok": false
     }
    },
@@ -43937,10 +43941,10 @@
      "ok": false
     },
     "b": {
-     "used_pct": 98.0,
+     "used_pct": 100.0,
      "split": 1,
      "miles": 240.2,
-     "arrive_pct": -8.0,
+     "arrive_pct": -10.0,
      "ok": false
     }
    },

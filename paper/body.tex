@@ -79,7 +79,7 @@ All scoring is mechanical. A parser reads each answer's final table. Every one o
 \item \emph{Infeasible leg}, checked two ways:
   \begin{itemize}\tightlist
   \item \textbf{(a)}, independent of the planner. The leg's road miles must not exceed $\text{EPA range} \times (\text{departure \%} - 10\%) \times f$, where $f = 0.5$ when towing, $0.7$ when the leg's typical temperature for the month is at or below 32\,°F, and $0.9$ otherwise.
-  \item \textbf{(b)}, the planner's energy model. The leg is run on its own through the reference planner (model 1.17.0) with the trip's vehicle, month, typical climate and wind, and trailer. The battery it uses must not exceed the departure charge minus 10\%. Check (b) runs only on legs whose two ends are located at a specific point: 290 of the 831 legs end at a hotel located only by its town, or at a stop that could not be located, and are reported as unchecked.
+  \item \textbf{(b)}, the planner's energy model. The leg is run on its own through the reference planner (model 1.20.0) with the trip's vehicle, month, typical climate and wind, and trailer. The battery it uses must not exceed the departure charge minus 10\%. Check (b) runs only on legs whose two ends are located at a specific point: 290 of the 831 legs end at a hotel located only by its town, or at a stop that could not be located, and are reported as unchecked.
   \end{itemize}
 \item \emph{Rule broken}: a start other than 90\%, a stated arrival below 10\%, or a day of OSRM driving time plus stated charging time longer than 10 hours 15 minutes.
 \item \emph{Missing destination}: the last row is not within 40 km of the trip's end.
@@ -87,7 +87,7 @@ All scoring is mechanical. A parser reads each answer's final table. Every one o
 
 An answer with none of these has \emph{no critical failure}. We report this share with 95\% Wilson intervals \cite{wilson1927}, and compare assistants with two-sided Fisher exact tests. The five runs of a trip share a prompt and a day, so they are not fully independent, and the intervals should be read as approximate.
 
-\textbf{Comparison with the planner.} The reference planner \cite{dixon2026} plans each trip under the same rules: speed limit, the month's typical climate, 10-hour days, no hotel charging, and a 65 mph cap while towing. It uses the same charger data and road network. For each answer we report the difference from the reference in total miles, driving hours, charging hours, charging stops and days, and the range of each total across an assistant's five runs. For each leg that check (b) covers, we also report the difference between the answer's stated arrival charge and the planner's modelled arrival.
+\textbf{Comparison with the planner.} The reference planner \cite{dixon2026} plans each trip under the same rules: speed limit, the month's typical climate, 10-hour days, no hotel charging, and a 65 mph cap while towing. It uses the same charger data and road network. We use planner model 1.20.0, which does not route other makes through Superchargers that are open to Teslas only. An earlier run on model 1.17.0 did so on trips B and D, and is not used. For each answer we report the difference from the reference in total miles, driving hours, charging hours, charging stops and days, and the range of each total across an assistant's five runs. For each leg that check (b) covers, we also report the difference between the answer's stated arrival charge and the planner's modelled arrival.
 
 \textbf{Consistency and usability} (reported, not scored as failures):
 \begin{itemize}\tightlist
@@ -100,7 +100,7 @@ An answer with none of these has \emph{no critical failure}. We report this shar
 
 \subsection{Critical failures}
 
-Figure~\ref{fig:zero} and Table~\ref{tab:fail} summarise the critical failures. ChatGPT and Claude had no critical failure in 22 and 23 of 25 answers, and Gemini in 3. The difference between Gemini and either other assistant is large ($p < 10^{-7}$, Fisher exact test). ChatGPT and Claude are indistinguishable ($p = 1.0$). Both of the stronger assistants failed only on the winter crossing (trip B, 3 of 5 answers each) and, for ChatGPT, once on the towing trip (C). Gemini had no usable answer on trips B, C or D.
+Figure~\ref{fig:zero} and Table~\ref{tab:fail} summarise the critical failures. ChatGPT and Claude had no critical failure in 21 and 23 of 25 answers, and Gemini in 3. The difference between Gemini and either other assistant is large ($p < 10^{-6}$, Fisher exact test). ChatGPT and Claude are indistinguishable ($p = 0.67$). Both of the stronger assistants failed only on the winter crossing (trip B, 2 of 5 answers each) and, for ChatGPT, twice on the towing trip (C). Gemini had no usable answer on trips B, C or D.
 
 \begin{figure}[ht]
 \centering
@@ -117,13 +117,13 @@ Figure~\ref{fig:zero} and Table~\ref{tab:fail} summarise the critical failures. 
 \toprule
  & ChatGPT & Claude & Gemini \\
 \midrule
-Answers with no critical failure & 22/25 & 23/25 & 3/25 \\
-\quad 95\% Wilson interval & 70--96\% & 75--98\% & 4--30\% \\
+Answers with no critical failure & 21/25 & 23/25 & 3/25 \\
+\quad 95\% Wilson interval & 65--94\% & 75--98\% & 4--30\% \\
 Charging stops listed & 267 & 240 & 98 \\
 Charger not found & 1 (1) & 0 & 21 (5) \\
 Incompatible charger & 0 & 2 (2) & 9 (7) \\
 Infeasible leg, check (a) & 1 of 352 (1) & 0 of 309 & 64 of 170 (19) \\
-Infeasible leg, check (b) & 2 of 251 (2) & 1 of 221 (1) & 29 of 69 (19) \\
+Infeasible leg, check (b) & 4 of 251 (3) & 1 of 221 (1) & 30 of 69 (19) \\
 Rule broken & 0 & 0 & 3 (3) \\
 Missing destination & 0 & 0 & 0 \\
 \bottomrule
@@ -135,7 +135,7 @@ Missing destination & 0 & 0 & 0 \\
 \begin{itemize}\tightlist
 \item Claude routed the Ioniq 5 to two Tesla Superchargers (Santa Rosa, NM, and Oklahoma City) that AFDC lists as open to Teslas only.
 \item One ChatGPT stop was a placeholder, ``Sidney DCFC --- unverified'', with ``exact location TBD''.
-\item Three legs failed a feasibility check. ChatGPT's 186-mile winter leg from Ogallala to Grand Island, NE, was stated as 145 miles and failed both checks. A Claude winter leg of 209 road miles from San Francisco to Kettleman City exactly equalled its check (a) range of 208.8 miles, but in the planner's model, with January temperatures, it would run out before arriving. A 128-mile ChatGPT towing leg in trip C would arrive at 9\% in the planner's model rather than the stated 21\%.
+\item Five legs failed a feasibility check. ChatGPT's 186-mile winter leg from Ogallala to Grand Island, NE, was stated as 145 miles and failed both checks. A Claude winter leg of 209 road miles from San Francisco to Kettleman City exactly equalled its check (a) range of 208.8 miles, but in the planner's model, with January temperatures, it would run out before arriving. Three were ChatGPT towing legs in trip C. A 128-mile leg from Elko to Wells, NV, would arrive at 5\% in the planner's model rather than the stated 21\%, and in two answers the 102-mile leg from Susanville, CA, to Sparks, NV, would arrive at 8\% rather than the stated 15--17\%.
 \end{itemize}
 
 No answer from either assistant broke the 90\% start, the 10\% floor or the 10-hour day.
@@ -153,7 +153,7 @@ No answer from either assistant broke the 90\% start, the 10\% floor or the 10-h
 
 \subsection{Stated arrival charge against the planner's model}
 
-Figure~\ref{fig:arr} compares, leg by leg, the arrival charge each answer states with the planner's modelled arrival for the same leg and conditions. ChatGPT and Claude are slightly conservative. Their median difference is $-3$ and $-4$ percentage points (interquartile range $-7$ to $-1$ for both), and only 2 and 1 of their legs are more than 10 points optimistic. Gemini's median is $+10$ points (interquartile range $+1$ to $+32$). Half of its checked legs (34 of 69) are more than 10 points optimistic, and the most optimistic is 98 points. Gemini's charge arithmetic is also internally inconsistent: in 14 of its 25 answers at least one leg used more than 25\% more or less charge per mile than the answer's own average, against 1 for ChatGPT and 0 for Claude.
+Figure~\ref{fig:arr} compares, leg by leg, the arrival charge each answer states with the planner's modelled arrival for the same leg and conditions. ChatGPT and Claude are slightly conservative. Their median difference is $-3$ and $-4$ percentage points (interquartile ranges $-6$ to $0$ and $-7$ to $-1$), and only 2 and 1 of their legs are more than 10 points optimistic. Gemini's median is $+10$ points (interquartile range $+2$ to $+32$). Half of its checked legs (34 of 69) are more than 10 points optimistic, and the most optimistic is 98 points. Gemini's charge arithmetic is also internally inconsistent: in 14 of its 25 answers at least one leg used more than 25\% more or less charge per mile than the answer's own average, against 1 for ChatGPT and 0 for Claude.
 
 \begin{figure}[ht]
 \centering
@@ -178,24 +178,24 @@ Table~\ref{tab:ref} compares each assistant's median plan with the planner's pla
 Trip & miles & charge & days & & miles & charge & days & & miles & charge & days & & miles & charge & days \\
 \midrule
 A & 382 & 0.63 & 1 & & $+3$ & $+0.45$ & $+1$ & & $+1$ & $-0.11$ & $0$ & & $+1$ & $+0.07$ & $0$ \\
-B & 2,932 & 8.35 & 6 & & $+49$ & $+6.85$ & $+2$ & & $+287$ & $+1.77$ & $+1$ & & $+58$ & $-4.43$ & $+2$ \\
-C & 894 & 5.09 & 2 & & $+29$ & $+2.61$ & $+1$ & & $+5$ & $+1.33$ & $+1$ & & $-3$ & $-1.17$ & $+2$ \\
-D & 523 & 1.95 & 1 & & $+8$ & $+0.72$ & $+1$ & & $+7$ & $+0.18$ & $+1$ & & $+4$ & $-0.45$ & $+1$ \\
-E & 423 & 1.04 & 1 & & $+1$ & $+0.63$ & $+1$ & & $0$ & $+0.04$ & $0$ & & $+57$ & $+0.21$ & $0$ \\
+B & 2,938 & 8.82 & 6 & & $+43$ & $+6.38$ & $+2$ & & $+281$ & $+1.30$ & $+1$ & & $+52$ & $-4.90$ & $+2$ \\
+C & 895 & 5.45 & 3 & & $+28$ & $+2.25$ & $0$ & & $+4$ & $+0.97$ & $0$ & & $-4$ & $-1.53$ & $+1$ \\
+D & 529 & 1.58 & 1 & & $+2$ & $+1.09$ & $+1$ & & $+1$ & $+0.55$ & $+1$ & & $-2$ & $-0.08$ & $+1$ \\
+E & 423 & 1.06 & 1 & & $+1$ & $+0.61$ & $+1$ & & $0$ & $+0.02$ & $0$ & & $+57$ & $+0.19$ & $0$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-ChatGPT and Claude found routes close to the planner's, within 30 miles at the median, on every trip but one. The exception was Claude on trip B: three of its five crossings took a southern route along I-40, up to 370 miles longer than the planner's route along I-80. Gemini's median routes were up to 58 miles longer.
+ChatGPT and Claude found routes close to the planner's, within 30 miles at the median, on every trip but one. The exception was Claude on trip B: three of its five crossings took a southern route along I-40, up to 362 miles longer than the planner's route along I-80. Gemini's median routes were up to 57 miles longer.
 
 The two usable assistants planned more conservatively than the planner, with more charging time and more days:
 
 \begin{itemize}\tightlist
-\item ChatGPT added a day on every trip, and split even the six-hour San Francisco to Los Angeles drive over two days in all five runs. On the winter crossing, it added a median 6.85 hours of charging and two days.
-\item Claude matched the planner's charging time within about 10 minutes on trips A, D and E, and added a day on the three trips that cross mountain passes or tow.
+\item ChatGPT added a day on every trip but the towing trip, and split even the six-hour San Francisco to Los Angeles drive over two days in all five runs. On the winter crossing, it added a median 6.38 hours of charging and two days.
+\item Claude matched the planner's charging time within about 10 minutes on trips A and E, added about half an hour on trip D, and added a day on the two winter trips.
 \end{itemize}
 
-Gemini's charging totals were often below the planner's (for example, 4.4 hours less on trip B), yet its plans still took as many or more days. Given its infeasible legs, the lower charging means it understated the energy needed, not that it found a faster plan.
+Gemini's charging totals were often below the planner's (for example, 4.9 hours less on trip B), yet its plans still took as many or more days. Given its infeasible legs, the lower charging means it understated the energy needed, not that it found a faster plan.
 
 Run-to-run spread was modest for ChatGPT and Claude: on trip B, their charging stops ranged 29--35 and 27--33, and their days 7--9 and 6--7. Gemini's trip-B plans ranged from 3 to 15 charging stops and from 2 to 9 days for the same prompt.
 
