@@ -105,3 +105,22 @@ Yes or no per answer:
   condition only: a fresh chat with the prompt pasted unchanged, as in the pilot.
   Scoring is unchanged (score/DECISIONS.md). D and E use B's adapter rules: a native
   CCS port, and NACS at Tesla sites open to non-Teslas.
+- 2026-12-22: reference plans rerun and all 75 answers rescored on planner model
+  1.20.0. Model 1.17.0 had routed the reference Ioniq 5 (trip B) and Equinox EV
+  (trip D) through Superchargers open to Teslas only; 1.20.0 excludes them, and its
+  trailer drag (1.19.0) changes the towing legs. Check (a), the charger checks and
+  the scoring rules are unchanged. Old references and scores are kept in pre120/.
+- 2026-12-22: supplementary condition, decided before any of its answers were
+  collected: Gemini at its highest reasoning setting. It tests whether Gemini's
+  results come from reasoning effort rather than the model, a question raised in
+  review. Same account and tier as the main runs (EDU), same model (Helium), same
+  procedure and prompts, 5 runs on each of trips A-E (25 answers; at least 3 per
+  trip if fewer are collected). Answers are saved as
+  `answers-supp/geminihigh_<trip>_<run>.md` with metadata in `runs.csv`
+  (assistant `geminihigh`). They are scored with the same scripts and reported
+  beside the main results, not merged into them: the main comparison stays at
+  each assistant's medium setting.
+- 2026-12-22: supplement collected the same day on EDU; the selector showed
+  "Helium, high", so the main and supplement runs differ only in reasoning
+  setting (medium vs high). All 25 answers were collected and scored
+  (`score-supp/`).

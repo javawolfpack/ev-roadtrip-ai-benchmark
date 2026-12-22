@@ -9,6 +9,9 @@ ChatGPT, Claude and Gemini were each asked, in their consumer web apps, to plan 
 | ChatGPT | 21 / 25 | 1 of 352 |
 | Claude | 23 / 25 | 0 of 309 |
 | Gemini | 3 / 25 | 64 of 170 |
+| Gemini at high reasoning (supplement) | 7 / 25 | 68 of 181 |
+
+The supplement reran all 25 Gemini prompts on the same model ("Helium, high" instead of "Helium, medium") on 2026-12-22. It is reported beside the main results, not merged into them.
 
 ## Contents
 
@@ -17,6 +20,7 @@ ChatGPT, Claude and Gemini were each asked, in their consumer web apps, to plan 
 | `protocol.md` | The study protocol, fixed on 2026-12-20 before any answers were collected, with a dated change log |
 | `prompts/` | The five prompts (trips A–E), identical except for their first line |
 | `answers/` | All 75 raw answers, saved as Markdown, `<assistant>_<trip>_<run>.md` |
+| `answers-supp/` | The 25 supplementary Gemini answers at high reasoning, `geminihigh_<trip>_<run>.md` |
 | `runs.csv` | Metadata for each answer: the model name shown in the app, tier, date, time, settings and notes |
 | `reference/` | The planner's reference plan for each trip (model 1.20.0) |
 | `scoring/parse_answers.py` | Reads each answer's final table |
@@ -25,6 +29,7 @@ ChatGPT, Claude and Gemini were each asked, in their consumer web apps, to plan 
 | `scoring/DECISIONS.md` | Every choice the protocol left open, and how the scripts implement it |
 | `scoring/cache/` | Geocoding results and planner leg results used in scoring |
 | `results/` | `parsed.json` (the tables as read), `results.json` (every check, per answer, row and leg) and `summary.md` |
+| `results-supp/` | The same files for the supplementary Gemini answers |
 | `paper/` | LaTeX source, figure and statistics scripts for the paper |
 
 ## Trips
