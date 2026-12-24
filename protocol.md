@@ -124,3 +124,22 @@ Yes or no per answer:
   "Helium, high", so the main and supplement runs differ only in reasoning
   setting (medium vs high). All 25 answers were collected and scored
   (`score-supp/`).
+- 2026-12-24: second supplementary condition, decided before any of its answers
+  were collected: Gemini on its Neon model at medium reasoning. It tests whether
+  Gemini's results come from the model tier rather than reasoning effort, a
+  question raised in public review of the first version. Same account and tier as
+  the main runs (EDU), same reasoning setting as the main runs (medium), same
+  procedure and unchanged prompts, 5 runs on each of trips A-E (25 answers; at
+  least 3 per trip if fewer are collected). Neon medium differs from the main
+  Gemini runs (Helium, medium) only in model, as the first supplement (Helium,
+  high) differs only in reasoning setting. Answers are saved as
+  `answers-supp/geminineon_<trip>_<run>.md` (collect_geminineon.sh) with metadata
+  in `runs.csv` (assistant `geminineon`). They are scored with the same scripts on
+  planner model 1.20.0, as the main runs, and reported beside the main results,
+  not merged into them.
+- 2026-12-24: supplement 2 collected the same day on EDU, in temporary chats with
+  no memory; the selector showed "Neon, medium". All 25 answers were collected
+  (files saved 11:02-11:14 per the zip's timestamps) and scored in `score-neon/`.
+  Scored with the current planner (1.21.0): its only energy change since 1.20.0
+  is crosswind drag, an option that is off in the scoring requests, so check (b)
+  gives the same results as 1.20.0.

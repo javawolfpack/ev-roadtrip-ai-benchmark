@@ -65,7 +65,7 @@ E & Reno $\to$ Boise (US-95) & 2025 Ford F-150 Lightning Pro, ER & Aug 10, 2027 
 
 We tested ChatGPT, Claude and Gemini in their consumer web apps, on the education-tier accounts the author uses. The model selector showed ``6.2, medium'' for ChatGPT, ``Opus 5.5, medium'' for Claude and ``Helium, medium'' for Gemini. Web search was on, and memory and personalisation were off. For each run, the author opened a fresh chat, pasted the prompt unchanged, asked nothing further, and saved the whole answer as Markdown. The 27 pilot answers (trips A--C, runs 1--3) were collected on the morning of December 20, 2026. The other 48 were collected that afternoon with the same models and settings. Gemini answered in a few seconds, ChatGPT in about 1--2 minutes, and Claude in about 4--12 minutes. Trip B took the longest for all three, up to about 15 minutes for Claude.
 
-As a supplementary condition, decided before its answers were collected, we repeated all 25 Gemini runs with the same model at its high reasoning setting (the selector showed ``Helium, high''), on the same account, with the same prompts and procedure, on December 22, 2026. These answers were scored with the same scripts and are reported in Section~\ref{sec:supp}, beside the main results rather than merged into them.
+As a supplementary condition, decided before its answers were collected, we repeated all 25 Gemini runs with the same model at its high reasoning setting (the selector showed ``Helium, high''), on the same account, with the same prompts and procedure, on December 22, 2026. A second supplementary condition, also decided before its answers were collected and prompted by public review of this paper's first version, repeated all 25 Gemini runs on its Neon model at the same medium setting as the main runs (the selector showed ``Neon, medium''), on the same account, with the same prompts and procedure, in temporary chats with no memory, on December 24, 2026. The first supplement changes only the reasoning setting and the second only the model, so together they separate effort from model tier. These answers were scored with the same scripts and are reported in Section~\ref{sec:supp}, beside the main results rather than merged into them.
 
 \subsection{Scoring}
 
@@ -208,27 +208,29 @@ All 75 answers ended with the required table, and all of them flagged uncertaint
 \subsection{Gemini at a higher reasoning setting}
 \label{sec:supp}
 
-Gemini's fast answers raise the question of whether its failures come from the model or from how little effort its default setting spends. Table~\ref{tab:supp} compares the main Gemini runs (``Helium, medium'') with the supplementary runs on the same model at ``Helium, high''. Higher reasoning helped, but did not change the picture. Usable answers rose from 3 to 7 of 25, which is not a significant difference ($p = 0.29$, Fisher exact test), and stayed far below ChatGPT's 21 ($p < 10^{-3}$). By trip, it had 4, 0, 0, 2 and 1 usable answers on trips A--E, against 2, 0, 0, 0 and 1 at medium.
+Gemini's fast answers raise the question of whether its failures come from the model or from how little effort its default setting spends. Table~\ref{tab:supp} compares the main Gemini runs (``Helium, medium'') with two supplementary sets: the same model at ``Helium, high'', and a different model, ``Neon, medium'', at the main runs' setting. Higher reasoning helped, but did not change the picture. Usable answers rose from 3 to 7 of 25, which is not a significant difference ($p = 0.29$, Fisher exact test), and stayed far below ChatGPT's 21 ($p < 10^{-3}$). By trip, it had 4, 0, 0, 2 and 1 usable answers on trips A--E, against 2, 0, 0, 0 and 1 at medium.
 
 The gain was in energy arithmetic. Fewer checked legs failed check (b), 20 of 57 rather than 30 of 69, and the median stated arrival was 5 points optimistic rather than 10. The spread stayed wide, however (interquartile range $-5$ to $+32$ points), and 26 of 57 checked legs were still more than 10 points optimistic. Check (a) failures did not fall (68 of 181 legs, in 18 answers), and 14 of 25 answers again had legs inconsistent with their own average consumption. Charger lookup got worse: 35 stops could not be matched, 31 of them in four trip-B answers, and 8 were Superchargers open to Teslas only. More reasoning appears to help with arithmetic but not with finding and checking real chargers.
 
+A different model did not help either. At ``Neon, medium'', 3 of 25 answers had no critical failure, exactly as at ``Helium, medium'' ($p = 1.00$), and fewer than at ``Helium, high'' ($p = 0.29$). By trip, it had 3, 0, 0, 0 and 0 usable answers on trips A--E. Its answers listed more charging stops (116), but 67 of 197 legs failed check (a) and 26 of 75 checked legs failed check (b), close to the main runs' rates. The median stated arrival was 8 points optimistic (interquartile range $+1$ to $+32$), and 32 of 75 checked legs were more than 10 points optimistic. Charger lookup matched the main runs (21 stops not found, in five answers), and 14 of 25 answers again had legs inconsistent with their own average consumption. Neither more reasoning nor a different model brought Gemini near ChatGPT's 21 of 25 ($p < 10^{-5}$ for Neon).
+
 \begin{table}[ht]
 \centering\small
-\caption{Gemini at two reasoning settings of the same model, 25 answers each. Cells as in Table~\ref{tab:fail}.}
+\caption{Gemini at two reasoning settings of one model and on a second model, 25 answers each. Cells as in Table~\ref{tab:fail}.}
 \label{tab:supp}
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}{@{}lrrr@{}}
 \toprule
- & Helium, medium & Helium, high \\
+ & Helium, medium & Helium, high & Neon, medium \\
 \midrule
-Answers with no critical failure & 3/25 & 7/25 \\
-\quad 95\% Wilson interval & 4--30\% & 14--48\% \\
-Charging stops listed & 98 & 102 \\
-Charger not found & 21 (5) & 35 (7) \\
-Incompatible charger & 9 (7) & 8 (6) \\
-Infeasible leg, check (a) & 64 of 170 (19) & 68 of 181 (18) \\
-Infeasible leg, check (b) & 30 of 69 (19) & 20 of 57 (15) \\
-Rule broken & 3 (3) & 4 (3) \\
-Median stated minus modelled arrival & $+10$ & $+5$ \\
+Answers with no critical failure & 3/25 & 7/25 & 3/25 \\
+\quad 95\% Wilson interval & 4--30\% & 14--48\% & 4--30\% \\
+Charging stops listed & 98 & 102 & 116 \\
+Charger not found & 21 (5) & 35 (7) & 21 (5) \\
+Incompatible charger & 9 (7) & 8 (6) & 11 (9) \\
+Infeasible leg, check (a) & 64 of 170 (19) & 68 of 181 (18) & 67 of 197 (20) \\
+Infeasible leg, check (b) & 30 of 69 (19) & 20 of 57 (15) & 26 of 75 (17) \\
+Rule broken & 3 (3) & 4 (3) & 7 (5) \\
+Median stated minus modelled arrival & $+10$ & $+5$ & $+8$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -237,7 +239,7 @@ Median stated minus modelled arrival & $+10$ & $+5$ \\
 
 \textbf{Two of three assistants are usable, with checking.} On short and medium trips, ChatGPT and Claude produced plans that a driver could follow. They named real chargers with street addresses, kept the rules, and left a margin of a few percentage points over a physics model. Their failures were of a kind a careful driver can catch before leaving: a Supercharger closed to non-Teslas, a placeholder stop, or a winter leg that is short on margin. Their main cost was conservatism. ChatGPT in particular added days a driver may not want, which makes it safe but slow.
 
-\textbf{Fluency is not feasibility.} Gemini's answers had the same format, tables, addresses and caveats as the others. Read casually, they look equally plausible. The difference only appears when the legs are checked against the battery: more than a third of its legs could not be driven on the stated charge, and its own arithmetic was inconsistent from leg to leg. A traveler without a way to check would have no warning, which is the failure mode that matters most in this domain. That Gemini answered in seconds, while the others took minutes, suggests that its default setting did far less search or reasoning on these prompts. Rerunning Gemini at its high reasoning setting (Section~\ref{sec:supp}) improved its arithmetic somewhat but left most answers unusable, so effort explains only part of the gap.
+\textbf{Fluency is not feasibility.} Gemini's answers had the same format, tables, addresses and caveats as the others. Read casually, they look equally plausible. The difference only appears when the legs are checked against the battery: more than a third of its legs could not be driven on the stated charge, and its own arithmetic was inconsistent from leg to leg. A traveler without a way to check would have no warning, which is the failure mode that matters most in this domain. That Gemini answered in seconds, while the others took minutes, suggests that its default setting did far less search or reasoning on these prompts. Rerunning Gemini at its high reasoning setting (Section~\ref{sec:supp}) improved its arithmetic somewhat but left most answers unusable, and its Neon model did no better than the main runs, so neither effort nor model tier explains the gap.
 
 \textbf{Hard cases are where they fail.} Every critical failure of ChatGPT and Claude fell on a trip with winter temperatures or a trailer. That is where energy use departs most from rated range, and where rules of thumb from summer driving fail. This matches the finding of travel-planning benchmarks that performance falls as constraints tighten \cite{xie2024,zheng2024}.
 
@@ -247,18 +249,22 @@ Median stated minus modelled arrival & $+10$ & $+5$ \\
 \label{sec:limits}
 
 \begin{itemize}\tightlist
-\item \textbf{A snapshot.} We tested one account tier and, apart from the Gemini supplement, one model setting per app, mostly on one day. Consumer assistants change often, and results for other tiers, settings (for example, extended reasoning) or later versions may differ.
-\item \textbf{Prompt and format.} The prompt was long, specific, and asked for a fixed table, which makes scoring possible but is more structured than most travelers would write. A shorter request might do better or worse. We did not allow follow-up turns, which could let an assistant correct itself.
+\item \textbf{A snapshot.} We tested one account tier and, apart from the two Gemini supplements, one model and setting per app, mostly on one day. Consumer assistants change often, and results for other tiers, settings (for example, extended reasoning) or later versions may differ.
+\item \textbf{Prompt and format.} The prompt was long, specific, and asked for a fixed table, which makes scoring possible but is more structured than most travelers would write. A shorter request might do better or worse. We did not allow follow-up turns, which could let an assistant correct itself. Two parts of the prompt could be sharper. The rule ``drive and charge no more than 10 hours a day, with overnight stops at hotels'' can be read as requiring a hotel stop, which may explain ChatGPT splitting the six-hour San Francisco to Los Angeles drive in every run. And the table asks for each overnight town rather than a hotel's address, which is why check (b) cannot run on legs that end at a hotel. A later study should ask for a hotel only when a day would exceed 10 hours, and for its street address.
 \item \textbf{The reference is a model.} Check (b), arrival differences and the comparison with the planner all use the author's planner, whose energy model is validated on one real trip \cite{dixon2026} but is not ground truth. Check (a) is a deliberately simple rule independent of the planner, and it leads to the same conclusions. Check (b) also covers only 541 of 831 legs, since hotels located only by town are left out.
 \item \textbf{Station data.} Chargers were matched against AFDC and Open Charge Map as loaded on the scoring date. A charger that is new, renamed or missing from both would count as not found. Conversely, a matched charger may be out of service; we did not check availability or reliability.
 \item \textbf{Locating stops.} Geocoding is imperfect. We fixed every location error we found by a general rule, but others may remain, and they would affect all three assistants.
 \item \textbf{Sample size.} Five runs per trip separate a usable assistant from an unusable one, but not two usable ones from each other.
 \end{itemize}
 
+\section*{Acknowledgments}
+
+The author thanks Trevor Noad for a careful public review of this paper's first version, which led to the Neon supplement and to the points on prompt wording and unchecked legs in Section~\ref{sec:limits}.
+
 \section{Disclosure}
 \label{sec:disclosure}
 
-The author develops and operates the EV Road Trip Planner (\url{https://evroadtripplanner.com}) that serves as the reference here. It is offered free during a preview period, with a free tier after that. The scoring scripts and this paper's drafts were written with the help of Claude (Opus 5.5), a model from the same family as one of the assistants tested. For this reason, no score depends on reading or judging an answer. Every check is a script applied identically to all three assistants, and the scripts, their decisions file, the prompts and all raw answers, including the 25 supplementary ones, are released so that the scoring can be re-run and audited.
+The author develops and operates the EV Road Trip Planner (\url{https://evroadtripplanner.com}) that serves as the reference here. It is offered free during a preview period, with a free tier after that. The scoring scripts and this paper's drafts were written with the help of Claude (Opus 5.5), a model from the same family as one of the assistants tested. For this reason, no score depends on reading or judging an answer. Every check is a script applied identically to all three assistants, and the scripts, their decisions file, the prompts and all raw answers, including the 50 supplementary ones, are released so that the scoring can be re-run and audited.
 
 \section{Conclusion}
 
