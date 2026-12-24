@@ -62,4 +62,4 @@ The author develops the EV Road Trip Planner used as the reference. The scoring 
 
 ## Citation
 
-> B. Dixon, "Can General-Purpose AI Assistants Plan an EV Road Trip? A mechanically scored benchmark of ChatGPT, Claude and Gemini against a charging-aware planner," arXiv preprint, 2027.
+> B. Dixon, "Can General-Purpose AI Assistants Plan an EV Road Trip? A mechanically scored benchmark of ChatGPT, Claude and Gemini against a charging-aware planner," arXiv:2612.37917, 2026. https://arxiv.org/abs/2612.37917
